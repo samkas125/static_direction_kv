@@ -1,0 +1,49 @@
+{
+  "model": "Qwen/Qwen3-4B-Base",
+  "archives": {
+    "qwen3": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "cpython": "v3.13.0"
+  },
+  "fit": {
+    "split": "WikiText-103 raw validation",
+    "length": 1024,
+    "windows": 2,
+    "positional_fit_horizon": 16384
+  },
+  "old_key_cuts": {
+    "4096": 3584,
+    "16384": 15872
+  },
+  "budgets": [
+    256,
+    384
+  ],
+  "bootstrap_seed": 4201,
+  "bootstrap_replicates": 10000,
+  "gates": {
+    "kl_reduction_percent": 8,
+    "ppl_increase_percent": 1,
+    "retrieval_loss_points": 1
+  },
+  "seed_starts": {
+    "smoke": 230001,
+    "pilot": 231001,
+    "full": 232001
+  },
+  "archive_sha256": "dce750fd82f6a674c697dfb2f807c7d0f21f737e7889cce1274a95148885097e",
+  "allocation_sha256": "b00b1474bb050d6a374b20d91bfbd633ad6485d76012bffb5526c1418f6d1f18",
+  "retrieval": {
+    "calibration_seeds": [
+      229001,
+      229002,
+      229003,
+      229004
+    ],
+    "margin_weight": 0.75,
+    "swap_limit": 12,
+    "competitors": 4,
+    "random_keys": 4,
+    "placebo_seed": 77113
+  }
+}
