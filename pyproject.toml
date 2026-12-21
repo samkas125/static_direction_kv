@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "static-direction-kv"
+version = "0.1.0"
+description = "Static direction selection for compressed key caches"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Aashka Shah" }, { name = "Samatva Kasat" }]
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "safetensors>=0.5,<1",
+    "tokenizers>=0.21,<1",
+    "pyarrow>=17",
+    "huggingface_hub>=0.30,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+static_direction_kv = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["static_direction_kv", "experiments"]
