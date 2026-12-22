@@ -12,5 +12,6 @@ Units: `runs/correctness/main/units/`. A finished check is not rerun; use a fres
 | bit_storage | a0 old keys = 219303936 bytes, exact pack/unpack round trip |
 | decoding (dense vs HF, a0 vs `model.decode`) | 64 equal tokens, or reference top-2 margin < 0.25 at first split |
 
-The first run compared BF16 with BF16 and missed the 0.99 limit (0.982 to 0.987 on WikiText). FP32
+The first run compared BF16 with BF16 and missed the 0.99 limit (0.982 to 0.987 on WikiText, 0.852 on the 16K catalog). FP32
 showed that this was rounding: agreement was at least 0.9995 and our BF16 was closer to FP32 than HF's.
+Both are kept in `results/supplementary/correctness/first_run_bf16/`.

@@ -1,6 +1,6 @@
 # Direction-selection ablations
 
-**Status: no GPU results yet. Run the smoke test and pilot first.** The question is whether interaction terms in the calibrated score matrix help exact lookup at the same key storage and score width. The proposed primary comparison is A0 versus diagonal pooled G with the original full language constraints. The new test panel changes both target locations and query phrasing. The stored historical 4B baseline is a replay check.
+**Status: smoke test, pilot (3 draws) and confirmation (5 draws) are complete; see [results](../../results/README.md).** The question is whether interaction terms in the calibrated score matrix help exact lookup at the same key storage and score width. The proposed primary comparison is A0 versus diagonal pooled G with the original full language constraints. The new test panel changes both target locations and query phrasing. The stored historical 4B baseline is a replay check.
 
 ## Setup
 
