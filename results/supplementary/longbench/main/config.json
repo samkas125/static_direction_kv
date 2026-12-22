@@ -1,0 +1,68 @@
+{
+  "benchmark": "longbench",
+  "bits": {
+    "a0": 384.0,
+    "external": 384.0080685829551,
+    "parent": 384.0,
+    "top": 384.0
+  },
+  "condition": "main",
+  "cuda": "13.2",
+  "data_sha256": {
+    "hotpotqa": "246d5fd3d4d1f0f8a6eef2529f9a557b91cced2e896ceb31f29bbae7dba30727",
+    "qasper": "edc54b911f9a14996032a25903f9f18bb035b101d7d60671dbed5fb5ad1e96c9"
+  },
+  "experiment": "longbench",
+  "external": "grace_q",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "limit": null,
+  "max_new": {
+    "hotpotqa": 32,
+    "qasper": 128
+  },
+  "methods": [
+    "dense",
+    "parent",
+    "a0",
+    "top",
+    "external"
+  ],
+  "model_config_sha256": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+  "num_samples": null,
+  "precision": "bf16",
+  "second_model": false,
+  "seed": 4201,
+  "source_hashes": {
+    "longbench/run.py": "002aad67f8213a137a1b496e9b36a0cbd7c99087e9a54d1e881650af41e33a44",
+    "static_direction_kv/__init__.py": "e0a2efdf4dfb6ef7af77364cf14748af8cfa87a61df770fb280204f780a2c0ad",
+    "static_direction_kv/baselines.py": "a4545eda6f1f979430e65676a061cbc2e3dd33e582e9d6c15d9e06e84574c354",
+    "static_direction_kv/benchmarks.py": "0e0189f9423306d93c79196abb7504b8dad95871da807eb818c374775829fd93",
+    "static_direction_kv/calibration.py": "5a4b7e6e553725fbe484a1c3490ab33a2641c4be23e13809b117237dd793fbbf",
+    "static_direction_kv/checks.py": "65914d1466becc8d7c8c18b4c4c5414cac01e68c4cf4cc47ad41df87660f6f38",
+    "static_direction_kv/codec.py": "4de653e09eeb03449e5a67a46415563d971bd7e6eee5d28bf961a70e09216822",
+    "static_direction_kv/corpora.py": "c62efe8d619ac7f2c2911efc5a35a697557302c3fe377feda678093807fdf117",
+    "static_direction_kv/engine.py": "2074431646256c01ef30eb34dae16b8725da59df698b9f6be9951ee9092c9f9f",
+    "static_direction_kv/evaluation.py": "04ce8447d0c813ecf12940183c7c748b7abf39e17a6ade48800db4c87716c073",
+    "static_direction_kv/generate.py": "62b2f97dcf510806f8452847d2f1ecef3bd71ed41b85f3a4d90cfc776ca85116",
+    "static_direction_kv/hf_check.py": "3dd3c7563e807eda6d785f942fc3aa4405c88b1f5a0c70ce8c4c0da9fc66d7cd",
+    "static_direction_kv/panels.py": "3a4341e7a32e539f1d6a97ce6a7bbdf93a3e94f9121946f1e446aa5450cc1b83",
+    "static_direction_kv/paths.py": "0eaf56dbb35664b10fa64e248ecc4a92323473f93b28528f615e87c6de2e9b08",
+    "static_direction_kv/qwen.py": "18a671465b7e444f8d80c1111f9d738360d16e5935da32d0feccd6c00523c875",
+    "static_direction_kv/resources/allocation.json": "b00b1474bb050d6a374b20d91bfbd633ad6485d76012bffb5526c1418f6d1f18",
+    "static_direction_kv/resources/archive.json": "b2a6e3a096c718c983d3523811b11a78b35a34b0e40bf30f451128346d554897",
+    "static_direction_kv/resources/protocol.json": "8cc52e1ccf15979d396805398e25d5867bb902f485438cb6232b0b619965df87",
+    "static_direction_kv/runs.py": "43894f126d5ced2ee7d31a6caf4475c7a5bd647cfc2e53259894548f54da2282",
+    "static_direction_kv/schedules.py": "eaf1b29c0d8394a7f6ccda42a282b936d910949b19fecd4fd1d3eea68c0b20a2",
+    "static_direction_kv/second_model.py": "a5f382c73ea76b03c4d11c7c568ecfb3878f62f765549f197f1e7089dd45b4e7",
+    "static_direction_kv/selection.py": "3e7283766d3e69a5ec9a0df25dc8ff4f92141b8710bb56a5128c99a654b890d3",
+    "static_direction_kv/stats.py": "c07eab68d36504e4d719d5137c6dd658e797a3a17364fab40b1c32d8c2875fce",
+    "static_direction_kv/variants.py": "8d27929508d9af9cacda888370fbd6be168f348c3c26a0d306b651e94e0d281d"
+  },
+  "study": "longbench",
+  "tasks": [
+    "qasper",
+    "hotpotqa"
+  ],
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "torch": "2.14.1+cu132"
+}

@@ -55,6 +55,16 @@ Lookup in fresh catalogs. Qwen3-4B-Base; 16K context; 384 bits; 64 units per dom
 | ThinK quantised (adapted) | 86.23 | 70.26 |
 | Channel 4-bit | 89.31 | 70.95 |
 
+## LongBench subset (exploratory)
+Official scorers, score 0-100. Qwen3-4B-Base; 16K context; 384 bits; 200 units per domain. [data](supplementary/longbench/)
+| Method | qasper | hotpotqa |
+|---|---:|---:|
+| Dense | 45.0 | 49.2 |
+| MRA | 43.2 | 50.8 |
+| MRA + A0 | 42.2 | 51.4 |
+| Top-r | 42.8 | 51.2 |
+| GRACE quantised (adapted) | 43.8 | 51.9 |
+
 ## Second model family (exploratory)
 Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 calibration draws × units per domain: 64 (both), 8 (prose, code), 50 (niah_multikey_1, vt, cwe, qa_1). [data](supplementary/second_model/)
 | Method | Both changed | prose PPL | code PPL | niah_multikey_1 | vt | cwe | qa_1 |
@@ -76,21 +86,7 @@ Columns are context/bits. Qwen3-4B-Base; 8K/16K/32K context; 256/384/512 bits; 3
 | KIVI 2-bit | 50.20 | – | 21.48 | 77.54 |
 | KIVI 3-bit (adapted) | – | 68.85 | – | – |
 
-## Rotary frame ablation (exploratory)
-One basis fit. Qwen3-4B-Base; 16K context; 384 bits; 64 units per domain. [data](supplementary/frames/)
-| Method | Both changed |
-|---|---:|
-| Dense | 73.39 |
-| MRA, global frame | 68.60 |
-| MRA + A0, global frame | 69.38 |
-| MRA, uniform-512 frame | 68.36 |
-| MRA + A0, uniform-512 frame | 70.02 |
-| MRA, uniform-2048 frame | 68.02 |
-| MRA + A0, uniform-2048 frame | 66.02 |
-| MRA, multirate frame | 74.41 |
-| MRA + A0, multirate frame | 76.37 |
-| MRA, shuffled multirate frame | 66.31 |
-| MRA + A0, shuffled multirate frame | 68.75 |
+## Rotary frame ablation (exploratory): [table](supplementary/frames/table.md)
 
 ## Independent basis fits (exploratory): [table](supplementary/basis_fits/table.md)
 
@@ -110,5 +106,4 @@ Real-model checks. [data](supplementary/correctness/)
 
 ## Not finished yet
 - RULER subset: pending
-- LongBench subset: pending
 - Language quality: pending

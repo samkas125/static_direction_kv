@@ -331,6 +331,16 @@ baselines,Qwen3-4B-Base,16384,384,main,both,think_q,kl,0.21354853798183626,64,20
 baselines,Qwen3-4B-Base,16384,384,main,both,channel4,accuracy_pct,70.947265625,64,2048
 baselines,Qwen3-4B-Base,16384,384,main,both,channel4,nll,1.4665637051220983,64,2048
 baselines,Qwen3-4B-Base,16384,384,main,both,channel4,kl,0.04185105349666429,64,2048
+longbench,Qwen3-4B-Base,16384,384,main,qasper,dense,score,44.97286145112814,200,200
+longbench,Qwen3-4B-Base,16384,384,main,qasper,parent,score,43.154683881065964,200,200
+longbench,Qwen3-4B-Base,16384,384,main,qasper,a0,score,42.24095609183522,200,200
+longbench,Qwen3-4B-Base,16384,384,main,qasper,top,score,42.82201387425987,200,200
+longbench,Qwen3-4B-Base,16384,384,main,qasper,grace_q,score,43.849983661625664,200,200
+longbench,Qwen3-4B-Base,16384,384,main,hotpotqa,dense,score,49.16347348577561,200,200
+longbench,Qwen3-4B-Base,16384,384,main,hotpotqa,parent,score,50.84243828630238,200,200
+longbench,Qwen3-4B-Base,16384,384,main,hotpotqa,a0,score,51.363418455558424,200,200
+longbench,Qwen3-4B-Base,16384,384,main,hotpotqa,top,score,51.228560454467896,200,200
+longbench,Qwen3-4B-Base,16384,384,main,hotpotqa,grace_q,score,51.9473256187203,200,200
 second_model,Llama-3.1-8B,16384,384,draw0+draw1,both,dense,accuracy_pct,83.056640625,64,2048
 second_model,Llama-3.1-8B,16384,384,draw0+draw1,both,dense,nll,0.9428115528589842,64,2048
 second_model,Llama-3.1-8B,16384,384,draw0+draw1,both,dense,kl,0.0,64,2048
