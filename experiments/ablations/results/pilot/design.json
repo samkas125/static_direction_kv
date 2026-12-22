@@ -1,0 +1,53 @@
+{
+  "allow_replay_drift": true,
+  "catalogs": 16,
+  "contrasts": [
+    "a0 vs diag",
+    "a0 vs parent",
+    "natural_a0 vs natural_diag",
+    "a0 vs refit"
+  ],
+  "cuda": "13.2",
+  "docs": 4,
+  "forms": [
+    "fixed",
+    "jitter",
+    "wording",
+    "both"
+  ],
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "input_files": {
+    "config.json": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+    "model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+    "model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+    "model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965",
+    "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "random_maps": 10,
+  "seed_start": 370000,
+  "source": {
+    "ablations/analyze.py": "05b8c2393d992f6cb9e704ac40d43550d963ccb294a462993467d7c4c52b8bb1",
+    "ablations/run.py": "29938d5132fceff2fa78e2ccfc7139c717d8a50ad0f27ecc218e334aaf2a5afe",
+    "static_direction_kv/__init__.py": "e0a2efdf4dfb6ef7af77364cf14748af8cfa87a61df770fb280204f780a2c0ad",
+    "static_direction_kv/calibration.py": "5a4b7e6e553725fbe484a1c3490ab33a2641c4be23e13809b117237dd793fbbf",
+    "static_direction_kv/checks.py": "65914d1466becc8d7c8c18b4c4c5414cac01e68c4cf4cc47ad41df87660f6f38",
+    "static_direction_kv/codec.py": "1be9dc551b22d9114f636b2ff22ecfd0ee5df2027c3e170f545f4b8ab72992ce",
+    "static_direction_kv/corpora.py": "c62efe8d619ac7f2c2911efc5a35a697557302c3fe377feda678093807fdf117",
+    "static_direction_kv/evaluation.py": "04ce8447d0c813ecf12940183c7c748b7abf39e17a6ade48800db4c87716c073",
+    "static_direction_kv/panels.py": "3a4341e7a32e539f1d6a97ce6a7bbdf93a3e94f9121946f1e446aa5450cc1b83",
+    "static_direction_kv/paths.py": "0eaf56dbb35664b10fa64e248ecc4a92323473f93b28528f615e87c6de2e9b08",
+    "static_direction_kv/qwen.py": "4039e7fb9ea999703874c44df84305a5416d88750b814d8656da7cf10af33f1c",
+    "static_direction_kv/resources/allocation.json": "b00b1474bb050d6a374b20d91bfbd633ad6485d76012bffb5526c1418f6d1f18",
+    "static_direction_kv/resources/archive.json": "b2a6e3a096c718c983d3523811b11a78b35a34b0e40bf30f451128346d554897",
+    "static_direction_kv/resources/protocol.json": "8cc52e1ccf15979d396805398e25d5867bb902f485438cb6232b0b619965df87",
+    "static_direction_kv/runs.py": "43894f126d5ced2ee7d31a6caf4475c7a5bd647cfc2e53259894548f54da2282",
+    "static_direction_kv/schedules.py": "ac6f23bde43e771725cac8e12e8debdba917630f4192ccde951282ef7d4ad1dd",
+    "static_direction_kv/selection.py": "3e7283766d3e69a5ec9a0df25dc8ff4f92141b8710bb56a5128c99a654b890d3",
+    "static_direction_kv/variants.py": "8d27929508d9af9cacda888370fbd6be168f348c3c26a0d306b651e94e0d281d"
+  },
+  "stage": "pilot",
+  "torch": "2.14.1+cu132",
+  "uniform": true,
+  "vary_fit": false
+}

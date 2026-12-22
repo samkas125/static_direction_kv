@@ -1,0 +1,362 @@
+[
+  {
+    "domain": "fixed",
+    "hash": "2051b1b2f5eea4c02ad1daaf48eefb989e2383a745276ed49b3cdffdf0a81e10",
+    "unit": "370000"
+  },
+  {
+    "domain": "jitter",
+    "hash": "8f2b7a67421ba493fa7d5d61447580ccab543e35c2a6c00015579d15af917c93",
+    "unit": "370000"
+  },
+  {
+    "domain": "wording",
+    "hash": "dd261002658a9dd62da8b8b58acf73b209835759691db3cf48398263e7010dd2",
+    "unit": "370000"
+  },
+  {
+    "domain": "both",
+    "hash": "95ce67bd7d2f1b23034beb1944b111e54a3e627f0a35bc84820afe11782cad5d",
+    "unit": "370000"
+  },
+  {
+    "domain": "fixed",
+    "hash": "2ac4417ab9ee45dc7a3f0869138a633a2ef0270070aa191686a402c6a6998fc8",
+    "unit": "370001"
+  },
+  {
+    "domain": "jitter",
+    "hash": "e57a242ba85037d8eeedf7b90197d783d754cfe9076c939fdffa023c0a345b34",
+    "unit": "370001"
+  },
+  {
+    "domain": "wording",
+    "hash": "2d3abb7e0e16616d08335dc12687455ee1c571cabc8f08cc1b555b6cf823c054",
+    "unit": "370001"
+  },
+  {
+    "domain": "both",
+    "hash": "999daef4184a93976201cfa0b32ef446ea6f49e60d062fcf6415bb7c06b66d70",
+    "unit": "370001"
+  },
+  {
+    "domain": "fixed",
+    "hash": "696537699d31076b77a01aa84c8d2d226478edbe47f846f6d27f4e6cd48444ac",
+    "unit": "370002"
+  },
+  {
+    "domain": "jitter",
+    "hash": "2639388fa3966c6a4f8390fa312cf51e28c0541319695f279962bf97a6a3f9fc",
+    "unit": "370002"
+  },
+  {
+    "domain": "wording",
+    "hash": "76eb692fc82b035ad5823248436fb5e6bb60a7c65a67b4d5dee73683adb0be90",
+    "unit": "370002"
+  },
+  {
+    "domain": "both",
+    "hash": "d2734ca808ccfa13608bf5914d39810f582b0f1dbad2da7cf7aa45045b3b59b7",
+    "unit": "370002"
+  },
+  {
+    "domain": "fixed",
+    "hash": "60a65a82661d1de7d9d2abd8ec2ea50defc1bc7f06332382bb3fb87fcc8a2da1",
+    "unit": "370003"
+  },
+  {
+    "domain": "jitter",
+    "hash": "e4df3aaeb1eee6b5444abb7f02ba63cbadb884c0342b964afdfa895538ce14e3",
+    "unit": "370003"
+  },
+  {
+    "domain": "wording",
+    "hash": "4e3a165494486b3fdb6f823aa454023980c0a9fb300239ea7764e4d55e9ef61a",
+    "unit": "370003"
+  },
+  {
+    "domain": "both",
+    "hash": "3475db89bdd6158a33dcc86fb1d154e71bec54e17429ca6a9e52addf5f70b9c7",
+    "unit": "370003"
+  },
+  {
+    "domain": "fixed",
+    "hash": "2401c1ec02492265d8f17cd8054782761b2b4d5f6842f8bdf25af94c2a0df277",
+    "unit": "370004"
+  },
+  {
+    "domain": "jitter",
+    "hash": "e9f7d65725996f39009f251a407664120d84c11a7b02a54262aee96d326c9e13",
+    "unit": "370004"
+  },
+  {
+    "domain": "wording",
+    "hash": "eb7c70332a43ef22d839562e0ee840665dcf48e3ae884077091f76b739ecdb3c",
+    "unit": "370004"
+  },
+  {
+    "domain": "both",
+    "hash": "f576bd7739d20d312e96cfbb71fd87ce38a20e109b903279eab05ba20fdaaf73",
+    "unit": "370004"
+  },
+  {
+    "domain": "fixed",
+    "hash": "741c9e4f6dd59c06549b7097fb5a3f05e75bfaf86551f5e23b26091771d640b7",
+    "unit": "370005"
+  },
+  {
+    "domain": "jitter",
+    "hash": "36a626beca96a4ad12c49b526c3e69c08401693660d3e46d770d6f43948d27c4",
+    "unit": "370005"
+  },
+  {
+    "domain": "wording",
+    "hash": "7fa2097c880102d981547901ab21c802df8f619dd460f5b52ad0a9f31510d25c",
+    "unit": "370005"
+  },
+  {
+    "domain": "both",
+    "hash": "a2e7e76ec94abbfbde4fda7df53dc0c00c2bf2bfb94e425299661cda000e56c1",
+    "unit": "370005"
+  },
+  {
+    "domain": "fixed",
+    "hash": "45305d4035eba972219c79c44ed289b03555db4f3bc8f8528626c8b97e50c2d3",
+    "unit": "370006"
+  },
+  {
+    "domain": "jitter",
+    "hash": "aec8f1c336dd56f2ac0b8223fed31e5494e7c492c1d6427bc1951291ea8ee4e8",
+    "unit": "370006"
+  },
+  {
+    "domain": "wording",
+    "hash": "afb13a72a4dea419275d06eb7f71d9851f0e43af7b3a1e9d5e8c6554deae0e27",
+    "unit": "370006"
+  },
+  {
+    "domain": "both",
+    "hash": "b10dae613bf0a6de5752324aa871ac22bb9959ebe93c9ebc784efaf0d777beb1",
+    "unit": "370006"
+  },
+  {
+    "domain": "fixed",
+    "hash": "b36ca1aaf79e699043895399612e34f49cbedac9c681a57930028212a706f40f",
+    "unit": "370007"
+  },
+  {
+    "domain": "jitter",
+    "hash": "ebe89fea20ef3fc3297c5b163ee72f3a092cde80a5d06696637057bf1b2adc3f",
+    "unit": "370007"
+  },
+  {
+    "domain": "wording",
+    "hash": "07604f24e1693254591ef3a1c10ed651cd5ee028f72cb84e48d4afa5ddb4c9eb",
+    "unit": "370007"
+  },
+  {
+    "domain": "both",
+    "hash": "4c4dace3a5c1333ee7aea893fe2063b643c36926e466707720dfde1dc01cc5f5",
+    "unit": "370007"
+  },
+  {
+    "domain": "fixed",
+    "hash": "c83cb8854a05325738bc482b9b6979e0e6d1f15a07918d02788939d3fbb98a00",
+    "unit": "370008"
+  },
+  {
+    "domain": "jitter",
+    "hash": "79659aa870a50ff7367031d963a7b091015a3e6c77877cbb66c8661e727c56e1",
+    "unit": "370008"
+  },
+  {
+    "domain": "wording",
+    "hash": "ca7410d9c02865305768ac238aaf11aad15bd57f34cefe336c79f94922526eef",
+    "unit": "370008"
+  },
+  {
+    "domain": "both",
+    "hash": "65e5216b0c077c3b1cdcfa1bc2a47ded544dfc7bc58f80acea2b00e4898ea8f1",
+    "unit": "370008"
+  },
+  {
+    "domain": "fixed",
+    "hash": "9f0a8b09505c24a73d6a5a7c8a3cb5bae7ebc17a140594a752194114048fa264",
+    "unit": "370009"
+  },
+  {
+    "domain": "jitter",
+    "hash": "353fc5e3170612cd3ba4f2d9ffa42e5be70cf0d7c2997510a4a0761f737cc55c",
+    "unit": "370009"
+  },
+  {
+    "domain": "wording",
+    "hash": "d5e19cb014733b28eecb6edda1ee87f52fba25b14abbce5605cffde251fd58e4",
+    "unit": "370009"
+  },
+  {
+    "domain": "both",
+    "hash": "e315e516113a6b4b33973f6d7a4bbdf37c4bd41e5ec5d4af2c08b408cf9a815b",
+    "unit": "370009"
+  },
+  {
+    "domain": "fixed",
+    "hash": "5f9a3f2d72008e0ef4439ab6c7279e63828c2256fb412c905bec4cfe2cd07071",
+    "unit": "370010"
+  },
+  {
+    "domain": "jitter",
+    "hash": "fbc34c11e039fa983b32783f531572b508d98d51e72a5db9b5473b96aebbfeef",
+    "unit": "370010"
+  },
+  {
+    "domain": "wording",
+    "hash": "d31cf8cde9f0d68799dc515614364b1e63b17c2b80ba71bf6eaa9de87aafc7b2",
+    "unit": "370010"
+  },
+  {
+    "domain": "both",
+    "hash": "9e7db5b91011140fa77bf683061fc394a366a2b1650b621ca091c48c49b33adb",
+    "unit": "370010"
+  },
+  {
+    "domain": "fixed",
+    "hash": "4529fa3aece299adede49efd58938643b082a6eab75556c8dc445a0c70ab1afc",
+    "unit": "370011"
+  },
+  {
+    "domain": "jitter",
+    "hash": "7b5914ea52238d9c03401962ba56948b4687e37cca65cbf70c76a31071ad6f55",
+    "unit": "370011"
+  },
+  {
+    "domain": "wording",
+    "hash": "41fc112296221dcbadd3d5ab1ae57cf088ab934559fb8974c5652627e37886c1",
+    "unit": "370011"
+  },
+  {
+    "domain": "both",
+    "hash": "838f8b800f833c21f8b70087997feda470367984a85886764dc32d30149ae011",
+    "unit": "370011"
+  },
+  {
+    "domain": "fixed",
+    "hash": "b935fb9439a47674a911c8d92a49ae720b354487b82c4abc97ffa80023bcbfdd",
+    "unit": "370012"
+  },
+  {
+    "domain": "jitter",
+    "hash": "fe289e4fe766e1998453a2b3a62858c2e9e0c44421cc1193101f387bd3819b23",
+    "unit": "370012"
+  },
+  {
+    "domain": "wording",
+    "hash": "0c90e2caff1ef7afc34359c572d27f6c783540425c0224184703ab3d60fa7654",
+    "unit": "370012"
+  },
+  {
+    "domain": "both",
+    "hash": "5d6148954c6bbe54944ecf7c264fb4301ff93b4d9e49d313cb34a5013b748c8b",
+    "unit": "370012"
+  },
+  {
+    "domain": "fixed",
+    "hash": "ed10d45355964c2d40a5b97c01d636653af6a24ce682d1c74330786ddb6d1b16",
+    "unit": "370013"
+  },
+  {
+    "domain": "jitter",
+    "hash": "0eb246c492439fa9752df0e63e9587f44ac13602371a67e25914e361e0e2ea08",
+    "unit": "370013"
+  },
+  {
+    "domain": "wording",
+    "hash": "ad69278e7dda8703b0df7f5bfc649349f050a23d170f57f256f92132d84e734e",
+    "unit": "370013"
+  },
+  {
+    "domain": "both",
+    "hash": "1a9dbdfe49bc6ce4f4b8c7d7e78c04c4657e4dca79b36db14969998922aa86a5",
+    "unit": "370013"
+  },
+  {
+    "domain": "fixed",
+    "hash": "c2dff4236efdebc63c74e511d73d39227c9c3c5883654f46a122e1be6da7f7c9",
+    "unit": "370014"
+  },
+  {
+    "domain": "jitter",
+    "hash": "9e0476faaba723d9372fb2b7e0d4eaeca947ccdf79727c5d8589c63446a1afdc",
+    "unit": "370014"
+  },
+  {
+    "domain": "wording",
+    "hash": "1c8dca7cddecef3442cba55e85379255069cd1473a0eb6e18e6339af806b541d",
+    "unit": "370014"
+  },
+  {
+    "domain": "both",
+    "hash": "7f5eea12b8afa8ddda07c00e792096ed2319852a9caa736ea1e2d39be306b182",
+    "unit": "370014"
+  },
+  {
+    "domain": "fixed",
+    "hash": "21e7afd6456b04007617db9988fda76bec2a2254999f0cd637d6757479f2aa35",
+    "unit": "370015"
+  },
+  {
+    "domain": "jitter",
+    "hash": "8dd950118203d9beb3db51b5457fb23addc62a2109c3454ac824793ae48af112",
+    "unit": "370015"
+  },
+  {
+    "domain": "wording",
+    "hash": "a40fb7e13c75fd6f883cfe93931fcdb78ca36d38051de42e65173649a81c4a2a",
+    "unit": "370015"
+  },
+  {
+    "domain": "both",
+    "hash": "49d768009f116be7c1e6ff404094cfeba65ef12a6a4e89634bdbdce7570f2962",
+    "unit": "370015"
+  },
+  {
+    "domain": "prose",
+    "hash": "8d79d9536904d7bd07f914c12230f9f09cc564965899c2c12db69ac98bb47c8b",
+    "unit": "24523"
+  },
+  {
+    "domain": "prose",
+    "hash": "e7298d31215745d011e3a41c7c414e10892cb7213fca0ed7f21a0c6ab0ea9ea3",
+    "unit": "24541"
+  },
+  {
+    "domain": "prose",
+    "hash": "83c2f2a531f68d7ded14bc57052ab95b69a459bd215b487837b41f7e011cbb2b",
+    "unit": "24588"
+  },
+  {
+    "domain": "prose",
+    "hash": "83c126aadacd34b54823ee90ab302f4f2d84d9684cc050327e83f16b8a6bc50a",
+    "unit": "24717"
+  },
+  {
+    "domain": "code",
+    "hash": "f76ab78f777e6f0d190500904e0ab28f82e0a8dc185b02e74f1ef995909fc252",
+    "unit": "reprlib.py+rlcompleter.py+runpy.py+sched.py+secrets.py+selectors.py+shelve.py+shlex.py"
+  },
+  {
+    "domain": "code",
+    "hash": "1d1890eaad9c992f1801fd04483c9281f8e7d9da8239a58dbd5d8fc730c8af4f",
+    "unit": "signal.py+site.py+smtplib.py+socket.py"
+  },
+  {
+    "domain": "code",
+    "hash": "b52fac0667a1210f4d01ba7dc6db8865f8be3def6f35e9aea433924a28a971ca",
+    "unit": "socketserver.py+sqlite3/__init__.py+sqlite3/__main__.py+sqlite3/dbapi2.py+sqlite3/dump.py+sre_compile.py+sre_constants.py+sre_parse.py+ssl.py"
+  },
+  {
+    "domain": "code",
+    "hash": "233d529209a4b574899c9b285eddf05e5f2da10d777177aa92c9db022e72075c",
+    "unit": "stat.py+statistics.py"
+  }
+]

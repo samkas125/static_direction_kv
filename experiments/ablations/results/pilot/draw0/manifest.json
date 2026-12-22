@@ -1,0 +1,41 @@
+{
+  "calibration": {
+    "code": [
+      "lzma.py+mailbox.py",
+      "mimetypes.py+modulefinder.py+multiprocessing/__init__.py+multiprocessing/connection.py"
+    ],
+    "prose": [
+      "23343",
+      "23359"
+    ]
+  },
+  "catalog_seeds": [
+    229001,
+    229002,
+    229003,
+    229004
+  ],
+  "evaluation": {
+    "code:reprlib.py+rlcompleter.py+runpy.py+sched.py+secrets.py+selectors.py+shelve.py+shlex.py": "b2c557fab34bd181190273ee0dd74f25567c295c897039aef0c4d529afea032c",
+    "code:signal.py+site.py+smtplib.py+socket.py": "46ea7c07d527c06433f2e3532d113c07f6d332578e0f36cab88a02592fba442f",
+    "code:socketserver.py+sqlite3/__init__.py+sqlite3/__main__.py+sqlite3/dbapi2.py+sqlite3/dump.py+sre_compile.py+sre_constants.py+sre_parse.py+ssl.py": "fce8578a01fefe28ea4f5ac6087b3f2e765463e88af94f14817cb05e5245d1ae",
+    "code:stat.py+statistics.py": "d1a332b0d9e57babfe02fea29b111ef17197cd5a547f6c33eaa2a125e71c3a0a",
+    "prose:24523": "18fc447400dee9fcbb144c3128ad09507638d8d3d902a5107dc4f5dca1c19db1",
+    "prose:24541": "83f1f95961bba3dcd6c8f72813b58def11f4872fdb938812803394516cd9d5f8",
+    "prose:24588": "2777c4330acc6dc948036f592941fbe0b4200ab9526284d4c50f658dc25f0c73",
+    "prose:24717": "bf01c27803bc47d0b0c0ffbc1db52dfe595fd879f8a17562b97e85aa666bf8fa"
+  },
+  "fit": "2e436b04057e9ff9688d25656d2638b7de196ff4a84e44240e4056fdcb7c6a37",
+  "units": [
+    "2907daf03c1b3df8e62ac127040352994485db1e3bf0dcfd08e8e3c5544b16f6",
+    "98e12c111fa6e6ba9805b3768b68b3cf551d1622f1a34168fcf6e811c4b3cf21",
+    "9a5e2c99df3eae6d9f602f051f36060cbcf498f9ff9ee60c63620e3acc53e18e",
+    "81397c0b11f49da9f0711de35a2ac823c6761d78a6b905565142f9bb6388da47",
+    "87cc0faabeedf4399f68f5fea3a48ea895638485f0853c5b518a09e4c7ddc6ee",
+    "0e8e2be4039ca7ef1069cecd613b175fa56459c4be07d79197d9571fbba76135",
+    "29ff522dc3a473be1e5c940db40f2f66113dca0e5b5eaf69bfd5e7d5cfea341e",
+    "933a9a61b225e04e3b9a39d0178fdcd8c7348ff72a6e82029f1735fadbaabcc7",
+    "7b23b719c32e614fb5c29830fd6bb1964c7f436b6a892331d756a276045c1e2d",
+    "788b41c99d2ae7ba98930454671b2f57884617c9e91b711a3daadb34b29ef837"
+  ]
+}

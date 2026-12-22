@@ -5,7 +5,7 @@ Raw outputs from `experiments/ablations`, exactly as the runner wrote them. The 
 | Stage | Contents | Status |
 |---|---|---|
 | `smoke/` | Draw 0, 1 catalog per form | Complete |
-| `pilot/` | Draws 0 to 2, 16 catalogs per form, 4 language units per domain | Running |
+| `pilot/` | Draws 0 to 2, 16 catalogs per form, 4 language units per domain | Draws 0 and 1 complete, draw 2 running |
 
 **Environment:** one NVIDIA A100-PCIE-40GB, driver 615.78.08, Python 3.12.16, PyTorch 2.14.1+cu132.
 

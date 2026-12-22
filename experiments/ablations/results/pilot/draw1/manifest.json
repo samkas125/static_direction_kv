@@ -1,0 +1,43 @@
+{
+  "calibration": {
+    "code": [
+      "multiprocessing/context.py+multiprocessing/dummy/__init__.py+multiprocessing/dummy/connection.py+multiprocessing/forkserver.py+multiprocessing/heap.py+multiprocessing/managers.py",
+      "multiprocessing/pool.py+multiprocessing/popen_fork.py+multiprocessing/popen_forkserver.py+multiprocessing/popen_spawn_posix.py+multiprocessing/popen_spawn_win32.py+multiprocessing/process.py+multiprocessing/queues.py+multiprocessing/reduction.py",
+      "multiprocessing/resource_sharer.py+multiprocessing/resource_tracker.py+multiprocessing/shared_memory.py+multiprocessing/sharedctypes.py+multiprocessing/spawn.py+multiprocessing/synchronize.py+multiprocessing/util.py"
+    ],
+    "prose": [
+      "23378",
+      "23510",
+      "23682"
+    ]
+  },
+  "catalog_seeds": [
+    350010,
+    350011,
+    350012,
+    350013
+  ],
+  "evaluation": {
+    "code:reprlib.py+rlcompleter.py+runpy.py+sched.py+secrets.py+selectors.py+shelve.py+shlex.py": "b2c557fab34bd181190273ee0dd74f25567c295c897039aef0c4d529afea032c",
+    "code:signal.py+site.py+smtplib.py+socket.py": "46ea7c07d527c06433f2e3532d113c07f6d332578e0f36cab88a02592fba442f",
+    "code:socketserver.py+sqlite3/__init__.py+sqlite3/__main__.py+sqlite3/dbapi2.py+sqlite3/dump.py+sre_compile.py+sre_constants.py+sre_parse.py+ssl.py": "fce8578a01fefe28ea4f5ac6087b3f2e765463e88af94f14817cb05e5245d1ae",
+    "code:stat.py+statistics.py": "d1a332b0d9e57babfe02fea29b111ef17197cd5a547f6c33eaa2a125e71c3a0a",
+    "prose:24523": "18fc447400dee9fcbb144c3128ad09507638d8d3d902a5107dc4f5dca1c19db1",
+    "prose:24541": "83f1f95961bba3dcd6c8f72813b58def11f4872fdb938812803394516cd9d5f8",
+    "prose:24588": "2777c4330acc6dc948036f592941fbe0b4200ab9526284d4c50f658dc25f0c73",
+    "prose:24717": "bf01c27803bc47d0b0c0ffbc1db52dfe595fd879f8a17562b97e85aa666bf8fa"
+  },
+  "fit": "2e436b04057e9ff9688d25656d2638b7de196ff4a84e44240e4056fdcb7c6a37",
+  "units": [
+    "c4d51cf62696e7ac67695e8e3195bc20bed5215b131c0e46614c98b085b82e4f",
+    "ee7a693be9d3f3863787d0fcdb9cede4314e515f45b7586c525cdf4988f9e1e8",
+    "3c81f9accbc6be3cb92f9bbfeee17baa3db9c8d0729c0664390e692dd0da1c48",
+    "cfe52e58883ef0bda4c7454eef295cfc902296846905421ffdbe0074ef0353ba",
+    "c9d98a9656fb02102bc5abbc94bbbc6a3bead29cb0c8c39d478367f83d6522bc",
+    "54d70497aa6208521cd34a369547f45399c83c13bacc1633189c8f773b63b5f2",
+    "7748beb48d9cb0d612b0009844fcfac2a68c378d633e0b047532007d934b6df0",
+    "afb1909c53f24e171ee8191d8b89b2abee3e8a026e074f06c83816a8ef5268e0",
+    "c4df4f585220cdde5d073797a4493ad8350b68f451c73ecbe6a45575af2e64f7",
+    "30451cd43901724375751f9a5d7121d2e8bb04c1e1bff3dc3df2bcf9eec8715c"
+  ]
+}
