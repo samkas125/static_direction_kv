@@ -5,7 +5,7 @@ Raw outputs from `experiments/ablations`, exactly as the runner wrote them. The 
 | Stage | Contents | Status |
 |---|---|---|
 | `smoke/` | Draw 0, 1 catalog per form | Complete |
-| `pilot/` | Draws 0 to 2, 16 catalogs per form, 4 language units per domain | Draws 0 and 1 complete, draw 2 running |
+| `pilot/` | Draws 0 to 2, 16 catalogs per form, 4 language units per domain | Complete |
 
 **Environment:** one NVIDIA A100-PCIE-40GB, driver 615.78.08, Python 3.12.16, PyTorch 2.14.1+cu132.
 
@@ -18,3 +18,5 @@ Raw outputs from `experiments/ablations`, exactly as the runner wrote them. The 
 All projected arms use the archived slot plan, so widths and bit depths are unchanged.
 
 Each `draw*/units/*.json` file holds per-question predictions, NLL and KL for every arm. `design.json` records the options and source hashes, and `panel.json` lists the evaluation units.
+
+The analysis tables for each stage are `summary.csv` (every arm), `paired.csv` (paired differences with 95% intervals) and `positions.csv` (A0 minus parent by target position). Regenerate them with `python experiments/ablations/analyze.py experiments/ablations/results/pilot`.

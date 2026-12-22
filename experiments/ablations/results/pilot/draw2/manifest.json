@@ -1,0 +1,43 @@
+{
+  "calibration": {
+    "code": [
+      "netrc.py+ntpath.py+nturl2path.py+numbers.py+opcode.py+operator.py+os.py",
+      "pdb.py",
+      "pickle.py+pickletools.py"
+    ],
+    "prose": [
+      "23717",
+      "23741",
+      "23992"
+    ]
+  },
+  "catalog_seeds": [
+    350020,
+    350021,
+    350022,
+    350023
+  ],
+  "evaluation": {
+    "code:reprlib.py+rlcompleter.py+runpy.py+sched.py+secrets.py+selectors.py+shelve.py+shlex.py": "b2c557fab34bd181190273ee0dd74f25567c295c897039aef0c4d529afea032c",
+    "code:signal.py+site.py+smtplib.py+socket.py": "46ea7c07d527c06433f2e3532d113c07f6d332578e0f36cab88a02592fba442f",
+    "code:socketserver.py+sqlite3/__init__.py+sqlite3/__main__.py+sqlite3/dbapi2.py+sqlite3/dump.py+sre_compile.py+sre_constants.py+sre_parse.py+ssl.py": "fce8578a01fefe28ea4f5ac6087b3f2e765463e88af94f14817cb05e5245d1ae",
+    "code:stat.py+statistics.py": "d1a332b0d9e57babfe02fea29b111ef17197cd5a547f6c33eaa2a125e71c3a0a",
+    "prose:24523": "18fc447400dee9fcbb144c3128ad09507638d8d3d902a5107dc4f5dca1c19db1",
+    "prose:24541": "83f1f95961bba3dcd6c8f72813b58def11f4872fdb938812803394516cd9d5f8",
+    "prose:24588": "2777c4330acc6dc948036f592941fbe0b4200ab9526284d4c50f658dc25f0c73",
+    "prose:24717": "bf01c27803bc47d0b0c0ffbc1db52dfe595fd879f8a17562b97e85aa666bf8fa"
+  },
+  "fit": "2e436b04057e9ff9688d25656d2638b7de196ff4a84e44240e4056fdcb7c6a37",
+  "units": [
+    "9e9f592ae869cc28b38cf8980d0dc50a32459790917df6048f89c1640cb3a790",
+    "c5b0533d693e377f3eeaa8f97b0352fea3f935e98d3ef9acc7f03e5a0f399457",
+    "be21625e206bc1aa78a8d9cdb62c1f9df7949029c2f3d3eac362bf66fe3e4d68",
+    "4978a31a37ed1d96e2b747c755877e43ce89903c95f6d60d95abc0c267654936",
+    "cc805f31e511d3e3d0968a6e0b945c091882b95151e1036009a04cf1a0ec4248",
+    "5fe3d3cdcec38abad6d27f870e98ba010e2d429795821a7b0de264a1d385c4e0",
+    "670c8793f7a424de519a28341b89f0ca05437aab7d049a310a2f94b1b91dc65c",
+    "0e2434476f6476b0440ff61b5f6ca63e2837760826cc87da2efe77bd7c32a180",
+    "8a04ebce2a6349fbceca5bf52032d953a9d0cac1d12f0fb74784bc1677900f08",
+    "9157e9387c3692dd446517854bb3f8412d600733a159535784eca31c8e2fdfbd"
+  ]
+}
