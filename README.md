@@ -31,27 +31,27 @@ A0 closes 49% of the gap to dense attention (+1.73 pp, 95% CI 1.20 to 2.25).
 ## Repository
 
 ```
-src/static_direction_kv/   Shared library
-  codec.py, schedules.py     Rotary-frame key codec and reference intervals
-  calibration.py             Basis fitting and score moments G
-  selection.py               A0 constrained exchange (Algorithm 1)
-  variants.py                Ablation arms
-  qwen.py                    Qwen forward pass with a compressed prefix
-  corpora.py, panels.py      Lookup catalogs, prose and code
-  evaluation.py, checks.py   Metrics, cost model, codec checks
-  resources/                 Frozen slot plans, expected hashes, protocol
-experiments/
-  ablations/                 Why does selection help? Interactions vs. adaptation
-  exchange_pilot/            First direction-exchange pilot (Appendix A.2)
-scripts/fetch_inputs.py    Download the pinned model and corpora
+results/                   Start here: summary tables for every experiment
+  supplementary/             Raw outputs, logs and secondary tables
+src/static_direction_kv/   Method, baselines, benchmarks, statistics
+experiments/               One folder per study, each with a short README
+scripts/                   Download inputs, prepare benchmarks, build results
 tests/                     CPU tests, no weights needed
 ```
 
-| Study | Status |
+| Study | Question |
 |---|---|
-| [Ablations](experiments/ablations) | Code ready, GPU results pending |
-| [Exchange pilot](experiments/exchange_pilot) | Code for Table 11 |
-| S1 to S3 evaluation, allocation study, residual coding, GPU kernels | Not yet in this repository |
+| [ablations](experiments/ablations) | Do interactions between directions matter? (pilot and confirmation) |
+| [precision](experiments/precision) | Which directions are kept, or how bits are assigned to them? |
+| [baselines](experiments/baselines) | Comparison with KIVI, KQ-SVD, GRACE and ThinK |
+| [ruler](experiments/ruler), [longbench](experiments/longbench) | Public long-context benchmarks |
+| [language](experiments/language) | Perplexity and KL on prose and code |
+| [second_model](experiments/second_model) | The same method on Llama 3.1-8B |
+| [basis_fits](experiments/basis_fits), [sweep](experiments/sweep), [frames](experiments/frames) | Sensitivity to fit data, bits, context and rotary frames |
+| [correctness](experiments/correctness) | Numerical checks against Hugging Face |
+| [exchange_pilot](experiments/exchange_pilot) | First direction-exchange pilot (paper Table 11) |
+
+The paper's S1 to S3 evaluation, allocation study, residual coding and GPU kernels are not in this repository yet.
 
 To add a study, create `experiments/<name>/` with a `run.py` and a short README, and keep reusable code in the library.
 
@@ -66,7 +66,7 @@ python scripts/fetch_inputs.py --language    # Qwen3-4B-Base, WikiText-103, CPyt
 bash experiments/ablations/pilot.sh          # one CUDA GPU, developed for an A100
 ```
 
-Outputs go to `runs/`. Both `runs/` and `inputs/` are ignored by git.
+Outputs go to `runs/` (ignored by git, like `inputs/`). Turn them into `results/` with `python scripts/build_results.py --runs runs`.
 
 ## Citation
 

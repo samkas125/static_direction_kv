@@ -581,6 +581,14 @@ def cell(values, dense, domain):
     return text
 
 
+FORM = {
+    "fixed": "Original",
+    "jitter": "New positions",
+    "wording": "New wording",
+    "both": "Both changed",
+}
+
+
 def readme_table(experiment, summary):
     values, columns, methods = {}, {}, {}
     for r in summary:
@@ -594,7 +602,7 @@ def readme_table(experiment, summary):
     points = len({c[:3] for c in columns}) > 1 and experiment == "sweep"
     headers = [
         (f"{c[1] // 1024}K/{c[2]} " if points else "")
-        + c[3]
+        + FORM.get(c[3], c[3])
         + (" PPL" if c[3] in stats.LANGUAGE else "")
         for c in columns
     ]
@@ -650,7 +658,7 @@ def primary_line(compare):
     for r in compare:
         if r["analysis"] == "confirmatory" and r["lo95"] is not None:
             return (
-                f"**Primary contrast** (MRA + A0 − Diagonal G, `both`): {r['delta']:+.2f} points, "
+                f"**Primary contrast** (MRA + A0 − Diagonal G, both changed): {r['delta']:+.2f} points, "
                 f"95% CI {r['lo95']:.2f} to {r['hi95']:.2f}, p = {r['p']:.4f}."
             )
     return None
@@ -665,7 +673,7 @@ def check_lines(conditions):
 def section(experiment, state, note, summary, compare, conditions):
     title, kind = EXPERIMENTS[experiment][:2]
     if state in ("pending", "withheld"):
-        return [f"## {title} ({kind}): {note}", ""]
+        return [f"- {title}: {note}"]
     head = f"## {title} ({kind}{'; ' + note if note else ''})"
     link = f"[data](supplementary/{experiment}/)"
     if experiment == "correctness":
@@ -682,7 +690,8 @@ INTRO = [
     "# Results",
     "",
     "Cells are accuracy (%), perplexity (change vs dense) or benchmark score (0–100). Bits are "
-    "stored bits per old key per KV head.",
+    "stored bits per old key per KV head. Lookup forms: *Original* is the paper's format; the "
+    "others change the target positions, the question wording, or both.",
     "",
     "- [summary.csv](summary.csv): every number. [methods.csv](methods.csv): method definitions.",
     "- [comparisons.csv](comparisons.csv): paired differences, 95% bootstrap intervals, "
@@ -763,7 +772,9 @@ def build(out):
                 f"## {title} ({kind}): [table](supplementary/{experiment}/table.md)",
                 "",
             ]
-        lines = INTRO + [line for s in sections.values() for line in s]
+        waiting = [line for s in sections.values() if len(s) == 1 for line in s]
+        lines = INTRO + [line for s in sections.values() if len(s) > 1 for line in s]
+        lines += ["## Not finished yet", *waiting] if waiting else []
         if len(lines) <= README_LINES + 1:
             break
     write(out / "README.md", "\n".join(lines).rstrip() + "\n")

@@ -1,4 +1,5 @@
 import csv
+import gzip
 import json
 from pathlib import Path
 
@@ -7,12 +8,12 @@ import pytest
 
 from static_direction_kv import stats
 
-PILOT = Path(__file__).resolve().parents[1] / "experiments/ablations/results/pilot"
+PILOT = Path(__file__).resolve().parents[1] / "results/supplementary/ablations_pilot"
 
 
 def pilot_draws():
     return [
-        [json.loads(p.read_text()) for p in sorted((PILOT / f"draw{i}/units").glob("*.json"))]
+        [json.loads(x)["data"] for x in gzip.open(PILOT / f"draw{i}/units.jsonl.gz", "rt")]
         for i in range(3)
     ]
 

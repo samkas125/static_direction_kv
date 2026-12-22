@@ -1,0 +1,10 @@
+method,description,bits,type,source
+dense,Uncompressed BF16 keys,2048,control,model
+parent,Leading fitted directions,384,control,static_direction_kv (multirate rotary codec)
+a0,Constrained direction exchange,384,ours,selection.py
+diag,Exchange using only diagonal of G,384,control,variants.py
+top,Most energetic directions,384,control,variants.py
+refit,Basis refitted on calibration,384,control,variants.py
+static3,3 bits per coordinate,384,control,variants.py
+channel4,"64-key min-max, 4 bits",,control,evaluation.py
+random_mean,Mean of random maps,384,control,variants.py
