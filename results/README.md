@@ -45,7 +45,7 @@ Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibratio
 | Top-r | 84.38 | 90.49 | 74.22 | 79.82 | 6.23 (-0.50%) | 2.09 (+1.21%) |
 
 ## Not finished yet
-- Ablation confirmation: pending: 3 of 5 draws complete; results are withheld until all planned draws finish
+- Ablation confirmation: pending: 4 of 5 draws complete; results are withheld until all planned draws finish
 - External baselines: pending
 - RULER subset: pending
 - LongBench subset: pending
