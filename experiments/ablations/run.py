@@ -24,7 +24,7 @@ STUDY = Path(__file__).resolve().parent
 ROOT = STUDY.parents[1]
 
 
-def build(model, fit, cases, draw, nrandom, uniform):
+def build(model, fit, cases, draw, nrandom, uniform, drift=None):
     modes = ["mra"] + (["uniform512"] if uniform else [])
     stats, _ = calibrate(model, fit.to(model.device), modes)
     records, rms = collect_stats(model, stats, cases, draw)
@@ -36,9 +36,14 @@ def build(model, fit, cases, draw, nrandom, uniform):
             bits = slot_plan[layer]
             if draw == 0 and mode == "mra":
                 fresh = Codec.build(w, params, len(bits[0]), sum(bits[0]), model.theta)
-                assert fresh.alloc.tolist() == bits, (
-                    f"archived bit allocation changed at layer {layer}"
-                )
+                if fresh.alloc.tolist() != bits:
+                    msg = f"archived bit allocation changed at layer {layer}"
+                    if drift is None:
+                        raise AssertionError(msg)
+                    heads = [
+                        g for g, (a, b) in enumerate(zip(fresh.alloc.tolist(), bits)) if a != b
+                    ]
+                    drift.append(dict(check="allocation", layer=layer, heads=heads))
             cs, ids = make_layer(
                 w, params, bits, records[mode][layer], layer, draw, nrandom, mode, model.theta
             )
@@ -54,7 +59,9 @@ def build(model, fit, cases, draw, nrandom, uniform):
         s = map_hash(axes[tag], slot_plan, frame)
         if draw == 0 and tag in ("parent", "a0", "no_guard"):
             old = {"parent": "mra", "a0": "final_A", "no_guard": "B12"}[tag]
-            if s != ARCH["archive_ids"][old]:
+            if s != ARCH["archive_ids"][old] and drift is not None:
+                drift.append(dict(check="map", arm=tag, archived=ARCH["archive_ids"][old], now=s))
+            elif s != ARCH["archive_ids"][old]:
                 raise RuntimeError(
                     f"{tag} selector differs from the archived map: {s}. Check the pinned inputs, GPU and torch environment."
                 )
@@ -138,6 +145,11 @@ def args():
     a.add_argument("--vary-fit", action="store_true")
     a.add_argument("--root", type=Path, default=Path("runs"))
     a.add_argument("--lock-only", action="store_true")
+    a.add_argument(
+        "--allow-replay-drift",
+        action="store_true",
+        help="Record draw-0 mismatches with the archived maps in checks.json instead of stopping",
+    )
     o = a.parse_args()
     i = ["smoke", "pilot", "confirm"].index(o.stage)
     if o.catalogs is None:
@@ -216,7 +228,8 @@ def main():
     )
     fit, cal, dev, manifest = prepare(model, o.draw, o.stage, o.docs, o.vary_fit)
     freeze(out / "manifest.json", manifest)
-    banks, rms, plan = build(model, fit, cal, o.draw, o.random_maps, o.uniform)
+    drift = [] if o.allow_replay_drift else None
+    banks, rms, plan = build(model, fit, cal, o.draw, o.random_maps, o.uniform, drift)
     freeze(out / "maps.json", plan)
     units = [
         (form, str(seed), catalog(model.tokenizer, seed, form))
@@ -236,12 +249,19 @@ def main():
     replay, checks = score(model, catalog(model.tokenizer, 242003, "fixed"), banks, rms, True)
     if o.draw == 0:
         for old, new in [("dense", "dense"), ("mra", "parent"), ("final_A", "a0")]:
-            assert replay["results"][new]["pred"] == ARCH["pred"][old], (
-                f"Prediction replay failed for {new}"
-            )
+            got, ref = replay["results"][new]["pred"], ARCH["pred"][old]
+            if got != ref and drift is not None:
+                same = sum(a == b for a, b in zip(got, ref, strict=True))
+                drift.append(dict(check="predictions", arm=new, matching=same, total=len(ref)))
+            else:
+                assert got == ref, f"Prediction replay failed for {new}"
+    if drift:
+        print("Replay drift recorded in checks.json:", json.dumps(drift), flush=True)
     atomic(
         out / "checks.json",
-        json.dumps(dict(archived_replay=o.draw == 0, checks=checks), allow_nan=False),
+        json.dumps(
+            dict(archived_replay=o.draw == 0, replay_drift=drift, checks=checks), allow_nan=False
+        ),
     )
     print("Packed checks passed.", len(checks), "Scoring", len(units), "units.", flush=True)
     raw = out / "units"
