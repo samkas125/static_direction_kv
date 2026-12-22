@@ -55,6 +55,17 @@ Lookup in fresh catalogs. Qwen3-4B-Base; 16K context; 384 bits; 64 units per dom
 | ThinK quantised (adapted) | 86.23 | 70.26 |
 | Channel 4-bit | 89.31 | 70.95 |
 
+## RULER subset (exploratory)
+Official scorers, score 0-100. Qwen3-4B-Base; 16K context; 384 bits; 100 units per domain. [data](supplementary/ruler/)
+| Method | niah_single_1 | niah_multikey_1 | niah_multivalue | niah_multiquery | vt | cwe | fwe | qa_1 | mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 100.0 | 95.0 | 92.0 | 95.0 | 98.2 | 73.2 | 99.3 | 66.0 | 89.8 |
+| MRA | 100.0 | 96.0 | 87.2 | 96.0 | 97.4 | 74.4 | 98.0 | 67.0 | 89.5 |
+| MRA + A0 | 100.0 | 96.0 | 85.2 | 97.0 | 98.0 | 72.4 | 98.0 | 68.0 | 89.3 |
+| Diagonal G | 100.0 | 96.0 | 88.5 | 96.5 | 98.0 | 73.3 | 98.3 | 68.0 | 89.8 |
+| Top-r | 100.0 | 96.0 | 85.5 | 95.8 | 98.2 | 73.6 | 98.3 | 67.0 | 89.3 |
+| GRACE quantised (adapted) | 100.0 | 95.0 | 91.0 | 97.2 | 98.6 | 74.6 | 99.0 | 67.0 | 90.3 |
+
 ## LongBench subset (exploratory)
 Official scorers, score 0-100. Qwen3-4B-Base; 16K context; 384 bits; 200 units per domain. [data](supplementary/longbench/)
 | Method | qasper | hotpotqa |
@@ -86,16 +97,7 @@ Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 ca
 | Diagonal G | 60.40 | 5.34 (+1.32%) | 2.52 (+1.14%) | 98.0 | 99.6 | 88.0 | 60.0 |
 | Top-r | 62.77 | 5.34 (+1.41%) | 2.52 (+1.17%) | 98.0 | 99.2 | 89.2 | 58.0 |
 
-## Context and bit budget sweep (exploratory)
-Columns are context/bits. Qwen3-4B-Base; 8K/16K/32K context; 256/384/512 bits; 32 units per domain. [data](supplementary/sweep/)
-| Method | 16K/256 Both changed | 16K/512 Both changed | 32K/384 Both changed | 8K/384 Both changed |
-|---|---:|---:|---:|---:|
-| Dense | 72.36 | 72.36 | 28.52 | 92.87 |
-| MRA | 67.29 | 72.36 | 27.25 | 91.50 |
-| MRA + A0 | 68.16 | 73.05 | 29.69 | 92.09 |
-| Top-r | 68.55 | 74.12 | 28.61 | 92.09 |
-| KIVI 2-bit | 50.20 | – | 21.48 | 77.54 |
-| KIVI 3-bit (adapted) | – | 68.85 | – | – |
+## Context and bit budget sweep (exploratory): [table](supplementary/sweep/table.md)
 
 ## Rotary frame ablation (exploratory): [table](supplementary/frames/table.md)
 
@@ -114,6 +116,3 @@ Real-model checks. [data](supplementary/correctness/)
 | decoding | yes |
 
 ## Ablation pilot (exploratory): [table](supplementary/ablations_pilot/table.md)
-
-## Not finished yet
-- RULER subset: pending
