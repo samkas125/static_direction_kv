@@ -22,6 +22,18 @@ Each direction set with preserved and energy-ranked bit assignment. Qwen3-4B-Bas
 | Top-r, preserved bits | 76.95 | 6.26 (-0.09%) | 2.09 (+1.42%) |
 | Top-r, ranked bits | 76.99 | 6.25 (-0.21%) | 2.09 (+1.29%) |
 
+## Numerical checks (validation)
+Real-model checks. [data](supplementary/correctness/)
+| Check | Passed |
+|---|---|
+| dense_logits | yes |
+| full_rank | yes |
+| packed_parent | yes |
+| packed_a0 | yes |
+| rotary_frames | yes |
+| bit_storage | yes |
+| decoding | yes |
+
 ## Ablation pilot (exploratory)
 Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibration draws × units per domain: 16 (fixed, jitter, wording, both), 4 (prose, code). [data](supplementary/ablations_pilot/)
 | Method | Original | New positions | New wording | Both changed | prose PPL | code PPL |
@@ -42,4 +54,3 @@ Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibratio
 - Context and bit budget sweep: pending
 - Rotary frame ablation: pending
 - Independent basis fits: pending
-- Numerical checks: pending
