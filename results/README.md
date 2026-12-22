@@ -7,6 +7,18 @@ Cells are accuracy (%), perplexity (change vs dense) or benchmark score (0–100
 - Filter with `python results/query.py --experiment ruler --method top --metric score`.
 - [supplementary/](supplementary/): raw outputs, logs and secondary tables.
 
+## Ablation confirmation (confirmatory primary contrast; all else exploratory)
+Exact lookup in fresh catalogs, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 5 calibration draws × units per domain: 128 (fixed, both), 8 (prose, code). [data](supplementary/ablations_confirm/)
+| Method | Original | Both changed | prose PPL | code PPL |
+|---|---:|---:|---:|---:|
+| Dense | 90.36 | 74.51 | 7.56 | 1.79 |
+| MRA | 87.26 | 74.05 | 7.59 (+0.35%) | 1.80 (+0.96%) |
+| MRA + A0 | 88.82 | 75.50 | 7.59 (+0.40%) | 1.81 (+1.19%) |
+| Diagonal G | 88.26 | 75.12 | 7.57 (+0.12%) | 1.81 (+1.06%) |
+| Top-r | 88.87 | 77.16 | 7.58 (+0.26%) | 1.81 (+1.10%) |
+
+**Primary contrast** (MRA + A0 − Diagonal G, both changed): +0.38 points, 95% CI -0.72 to 1.38, p = 0.4736.
+
 ## Direction selection vs precision assignment (exploratory)
 Each direction set with preserved and energy-ranked bit assignment. Qwen3-4B-Base; 16K context; 384 bits; 3 calibration draws × units per domain: 64 (both), 4 (prose, code). [data](supplementary/precision/)
 | Method | Both changed | prose PPL | code PPL |
@@ -66,7 +78,6 @@ Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibratio
 | Top-r | 84.38 | 90.49 | 74.22 | 79.82 | 6.23 (-0.50%) | 2.09 (+1.21%) |
 
 ## Not finished yet
-- Ablation confirmation: pending: 4 of 5 draws complete; results are withheld until all planned draws finish
 - RULER subset: pending
 - LongBench subset: pending
 - Language quality: pending

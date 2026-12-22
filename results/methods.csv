@@ -4,6 +4,10 @@ parent,Leading fitted directions,384,control,static_direction_kv (multirate rota
 a0,Constrained direction exchange,384,ours,selection.py
 diag,Exchange using only diagonal of G,384,control,variants.py
 top,Most energetic directions,384,control,variants.py
+refit,Basis refitted on calibration,384,control,variants.py
+static3,3 bits per coordinate,384,control,variants.py
+channel4,"64-key min-max, 4 bits",576.03,control,evaluation.py
+random_mean,Mean of random maps,384,control,variants.py
 a0__trajectory,"Constrained direction exchange (MRA + A0, trajectory bits)",384,ours,selection.py
 parent__preserved,"Leading fitted directions (MRA, preserved bits)",384,control,static_direction_kv (multirate rotary codec)
 parent__ranked,"Leading fitted directions (MRA, ranked bits)",384,control,static_direction_kv (multirate rotary codec)
@@ -23,7 +27,3 @@ grace_51,Channel pruning,816.01,external,arXiv 2604.16983
 grace_q,"GRACE selection, our quantiser",384.01,external,arXiv 2604.16983
 think_24,Query-driven pruning,384.01,external,arXiv 2407.21018
 think_q,"ThinK selection, our quantiser",384.01,external,arXiv 2407.21018
-channel4,"64-key min-max, 4 bits",576.03,control,evaluation.py
-refit,Basis refitted on calibration,384,control,variants.py
-static3,3 bits per coordinate,384,control,variants.py
-random_mean,Mean of random maps,384,control,variants.py

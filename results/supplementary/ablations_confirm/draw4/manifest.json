@@ -1,0 +1,51 @@
+{
+  "calibration": {
+    "code": [
+      "pydoc_data/__init__.py+pydoc_data/topics.py",
+      "queue.py+quopri.py+random.py+re/__init__.py",
+      "re/_casefix.py+re/_compiler.py+re/_constants.py+re/_parser.py"
+    ],
+    "prose": [
+      "24381",
+      "24432",
+      "24488"
+    ]
+  },
+  "catalog_seeds": [
+    350040,
+    350041,
+    350042,
+    350043
+  ],
+  "evaluation": {
+    "code:string.py+stringprep.py+struct.py+subprocess.py": "2bcd971b429cf04c06a1364e24dcd6bfddfc9eb96444276a5c1121746f19f47e",
+    "code:symtable.py+sysconfig/__init__.py+sysconfig/__main__.py+tabnanny.py+tarfile.py": "799cddba4e847e283e58de80f1b1561afdc6a0f0e7ce51bb9778c6c291eecdef",
+    "code:tempfile.py+textwrap.py+this.py+threading.py": "76a3c2b26b01b8effe8b46c9852a52cc331cfd5dcfd851413ad05050bb6868ba",
+    "code:timeit.py+tkinter/__init__.py": "f363e39371333e41a7fd3c2c1fb839f2c0744e4e1bba58d28c97e699b75cc093",
+    "code:tkinter/__main__.py+tkinter/colorchooser.py+tkinter/commondialog.py+tkinter/constants.py+tkinter/dialog.py+tkinter/dnd.py+tkinter/filedialog.py+tkinter/font.py+tkinter/messagebox.py+tkinter/scrolledtext.py+tkinter/simpledialog.py+tkinter/ttk.py": "c8a1f76449f7f5531ff7faf8a9987b42abb4d8389d204ef9381d2b1001056e6d",
+    "code:token.py+tomllib/__init__.py+tomllib/_parser.py+tomllib/_re.py+tomllib/_types.py+trace.py+traceback.py": "0b4c549c965d3afd3e799451ebb9e0a95ad47538924d08b67f20efc8087c38f3",
+    "code:tracemalloc.py+tty.py+turtle.py": "fe0b06583cf8058c2dd5ea94569d8736d49b34cf0592e35ece41ab8283cf7a85",
+    "code:turtledemo/__init__.py+turtledemo/__main__.py+turtledemo/bytedesign.py+turtledemo/chaos.py+turtledemo/clock.py+turtledemo/colormixer.py+turtledemo/forest.py+turtledemo/fractalcurves.py+turtledemo/lindenmayer.py+turtledemo/minimal_hanoi.py+turtledemo/nim.py+turtledemo/paint.py+turtledemo/peace.py+turtledemo/penrose.py+turtledemo/planet_and_moon.py+turtledemo/rosette.py+turtledemo/round_dance.py+turtledemo/sorting_animate.py": "c65314dab44791852ecaae73fd52550d8fe1b929c74bc23cb0dc7ff41533e072",
+    "prose:24754": "a6db1a3e6c7d516aa5470ec6a87f96c02242134bf36d4b04887c5fb4f8352015",
+    "prose:24778": "3965c199997e0823ca8c4d44850d58842d8603570ea1e94e8a215d5ebd2efd7e",
+    "prose:24788": "3cc5293eae494a8754e08cc7122e16d831a42aa3618a8695c96f9656e0161a96",
+    "prose:24939": "d91ffc1b354bde9f55e3e3f2af487745df5259949948d88637d0101c706deb4a",
+    "prose:24944": "fb32eb678531400a603975f5607691d7c83c5e36f24cd9a5c9153071414e0392",
+    "prose:24980": "9b03aaa695268b7799636170c7fa4046ac63a3e23d031db7b84d4f8a680d6098",
+    "prose:25167": "e114b241be2809c8b23b871aab1b28b9a34e71c9c9a7d4553e713c1f66063b4e",
+    "prose:25256": "bab9e4b8317575666b2c5f3819adb688f07001c0eacf6f1a638ac7a33e4a6a5d"
+  },
+  "fit": "2e436b04057e9ff9688d25656d2638b7de196ff4a84e44240e4056fdcb7c6a37",
+  "units": [
+    "6db3ae1fa51f1b35b228f0e6da070b4474f3d73fca624d7b96bbdcf767e1afa0",
+    "a53f519100bc4467d9ddd008daabde0eb37e6decdb5c88f7c9978bb57259e149",
+    "9e71fa4bf1363d5440b58a54aebdb6543b55ec7e30b75f26e972032577459b8f",
+    "4141e9c26bbbbb0fe14a7f26c8dbbbe1927bbeb0bb5c120fbad2412c7f33d487",
+    "97ab2012e48322d66a7d5cdbd9a711167ea07ac765836b9f1de4db90f29d8584",
+    "f85d35b672a10746fa6761334283bd40013953c6675933338082ea525045e5a7",
+    "b45fab68b0cfd55ac2bd3b583fcf221c2cc8a0302ad23a2af07b9aa7e32ab95c",
+    "0f39e6b7a34572019f566e6780e4337441f86cedc110a65819f9ae47dc01f681",
+    "3dac993aadb971633932812c48595e2fb9b52561293c62c6b9e87e477b773145",
+    "1bcc04a0a5468b8ba302bc8581d8de45ad21a7840b3231dffc40c620783dd06c"
+  ]
+}
