@@ -55,15 +55,15 @@ Lookup in fresh catalogs. Qwen3-4B-Base; 16K context; 384 bits; 64 units per dom
 | ThinK quantised (adapted) | 86.23 | 70.26 |
 | Channel 4-bit | 89.31 | 70.95 |
 
-## Second model family (exploratory; partial: 2 of 3 conditions complete)
-Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 calibration draws × units per domain: 64 (both), 8 (prose, code). [data](supplementary/second_model/)
-| Method | Both changed | prose PPL | code PPL |
-|---|---:|---:|---:|
-| Dense | 83.06 | 5.27 | 2.49 |
-| MRA | 60.89 | 5.34 (+1.40%) | 2.52 (+1.27%) |
-| MRA + A0 | 61.33 | 5.34 (+1.38%) | 2.52 (+1.12%) |
-| Diagonal G | 60.40 | 5.34 (+1.32%) | 2.52 (+1.14%) |
-| Top-r | 62.77 | 5.34 (+1.41%) | 2.52 (+1.17%) |
+## Second model family (exploratory)
+Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 calibration draws × units per domain: 64 (both), 8 (prose, code), 50 (niah_multikey_1, vt, cwe, qa_1). [data](supplementary/second_model/)
+| Method | Both changed | prose PPL | code PPL | niah_multikey_1 | vt | cwe | qa_1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 83.06 | 5.27 | 2.49 | 98.0 | 98.8 | 91.8 | 60.0 |
+| MRA | 60.89 | 5.34 (+1.40%) | 2.52 (+1.27%) | 98.0 | 99.2 | 89.0 | 60.0 |
+| MRA + A0 | 61.33 | 5.34 (+1.38%) | 2.52 (+1.12%) | 98.0 | 99.6 | 89.6 | 60.0 |
+| Diagonal G | 60.40 | 5.34 (+1.32%) | 2.52 (+1.14%) | 98.0 | 99.6 | 88.0 | 60.0 |
+| Top-r | 62.77 | 5.34 (+1.41%) | 2.52 (+1.17%) | 98.0 | 99.2 | 89.2 | 58.0 |
 
 ## Numerical checks (validation)
 Real-model checks. [data](supplementary/correctness/)

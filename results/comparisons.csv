@@ -877,6 +877,42 @@ second_model,Llama-3.1-8B,16384,384,code,top,dense,ppl_pct,1.1653179812042054,0.
 second_model,Llama-3.1-8B,16384,384,code,top,dense,nll_nats,0.011585804431960577,0.0003821505045283405,0.024145178093037817,0.0413958604139586,0.5381461853814619,2,8,"[0.01136824104524313, 0.011803367818678023]",exploratory
 second_model,Llama-3.1-8B,16384,384,code,top,dense,kl_nats,0.017615938722134357,0.012079003707251072,0.023750766525046187,0.00019998000199980003,0.004199580041995801,2,8,"[0.017701880716844795, 0.017529996727423926]",exploratory
 second_model,Llama-3.1-8B,16384,384,code,top,dense,agree_pp,-3.631591796875,-4.5166015625,-2.8076171875,0.00019998000199980003,0.0027997200279972004,2,8,"[-3.61328125, -3.64990234375]",exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,a0,parent,score,0.0,-6.0,6.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,a0,diag,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,a0,top,score,0.0,-6.0,6.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,top,parent,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,top,diag,score,0.0,-6.0,6.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,parent,dense,score,0.0,-6.0,6.0,1.0,,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,a0,dense,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,diag,dense,score,0.0,0.0,0.0,1.0,,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,niah_multikey_1,top,dense,score,0.0,-6.0,6.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,a0,parent,score,0.4,0.0,1.2,0.7289271072892711,1.0,1,50,[0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,a0,diag,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,a0,top,score,0.4,0.0,1.2,0.7289271072892711,1.0,1,50,[0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,top,parent,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,top,diag,score,-0.4,-1.2,0.0,0.7289271072892711,1.0,1,50,[-0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,parent,dense,score,0.4,-0.8,1.6,0.7755224477552245,,1,50,[0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,a0,dense,score,0.8,0.0,2.0,0.26477352264773524,1.0,1,50,[0.8],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,diag,dense,score,0.8,0.0,2.0,0.26477352264773524,,1,50,[0.8],exploratory
+second_model,Llama-3.1-8B,16384,384,vt,top,dense,score,0.4,-0.8,1.6,0.7755224477552245,1.0,1,50,[0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,a0,parent,score,0.6,-1.6,2.8,0.6445355464453555,1.0,1,50,[0.6],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,a0,diag,score,1.6,-1.2,4.404999999999927,0.29457054294570545,1.0,1,50,[1.6],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,a0,top,score,0.4,-2.2,3.0,0.8073192680731927,1.0,1,50,[0.4],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,top,parent,score,0.2,-2.4,2.8,0.9491050894910509,1.0,1,50,[0.2],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,top,diag,score,1.2,-1.4,4.0,0.42355764423557646,1.0,1,50,[1.2],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,parent,dense,score,-2.8,-6.4,0.4,0.10718928107189281,,1,50,[-2.8],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,a0,dense,score,-2.2,-5.4,0.8,0.18018198180181982,1.0,1,50,[-2.2],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,diag,dense,score,-3.8,-7.6,0.0,0.05419458054194581,,1,50,[-3.8],exploratory
+second_model,Llama-3.1-8B,16384,384,cwe,top,dense,score,-2.6,-6.0,0.6,0.12998700129987,1.0,1,50,[-2.6],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,a0,parent,score,0.0,-6.0,6.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,a0,diag,score,0.0,0.0,0.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,a0,top,score,2.0,0.0,6.0,0.7341265873412659,1.0,1,50,[2.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,top,parent,score,-2.0,-6.0,0.0,0.7371262873712628,1.0,1,50,[-2.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,top,diag,score,-2.0,-6.0,0.0,0.7341265873412659,1.0,1,50,[-2.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,parent,dense,score,0.0,-8.0,8.0,1.0,,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,a0,dense,score,0.0,-8.0,8.0,1.0,1.0,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,diag,dense,score,0.0,-8.0,8.0,1.0,,1,50,[0.0],exploratory
+second_model,Llama-3.1-8B,16384,384,qa_1,top,dense,score,-2.0,-8.0,4.0,0.773922607739226,1.0,1,50,[-2.0],exploratory
 ablations_pilot,Qwen3-4B-Base,16384,384,fixed,a0,diag,accuracy_pp,0.1953125,-0.78125,1.0416666666666667,0.6783321667833216,1.0,3,16,"[0.1953125, -0.1953125, 0.5859375]",exploratory
 ablations_pilot,Qwen3-4B-Base,16384,384,fixed,a0,diag,nll_nats,-0.004436221580059889,-0.02135014796719285,0.011947813494649987,0.5725427457254274,1.0,3,16,"[-0.002547843279899098, 0.005311711487593129, -0.016072532947873697]",exploratory
 ablations_pilot,Qwen3-4B-Base,16384,384,fixed,a0,diag,kl_nats,-0.003667565901120421,-0.013706627390911308,0.00778788916582584,0.46435356464353567,1.0,3,16,"[-0.010299212661948332, 0.0013805052137740859, -0.002083990255187018]",exploratory
