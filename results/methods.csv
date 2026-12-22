@@ -13,7 +13,17 @@ diag__preserved,"Exchange using only diagonal of G (Diagonal G, preserved bits)"
 diag__ranked,"Exchange using only diagonal of G (Diagonal G, ranked bits)",384,control,variants.py
 top__preserved,"Most energetic directions (Top-r, preserved bits)",384,control,variants.py
 top__ranked,"Most energetic directions (Top-r, ranked bits)",384,control,variants.py
+kivi2,Per-channel 2-bit keys,384.06,external,arXiv 2402.02750
+kivi3,KIVI rule at 3 bits,512.06,external,arXiv 2402.02750
+kivi4,Per-channel 4-bit keys,640.06,external,arXiv 2402.02750
+kq_svd,"Query-aware low rank, BF16",384.0,external,arXiv 2512.05916
+kq_svd_q,"KQ-SVD order, our slots",384.0,external,arXiv 2512.05916
+grace_24,Channel pruning,384.01,external,arXiv 2604.16983
+grace_51,Channel pruning,816.01,external,arXiv 2604.16983
+grace_q,"GRACE selection, our quantiser",384.01,external,arXiv 2604.16983
+think_24,Query-driven pruning,384.01,external,arXiv 2407.21018
+think_q,"ThinK selection, our quantiser",384.01,external,arXiv 2407.21018
+channel4,"64-key min-max, 4 bits",576.03,control,evaluation.py
 refit,Basis refitted on calibration,384,control,variants.py
 static3,3 bits per coordinate,384,control,variants.py
-channel4,"64-key min-max, 4 bits",,control,evaluation.py
 random_mean,Mean of random maps,384,control,variants.py

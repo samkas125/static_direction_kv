@@ -22,6 +22,27 @@ Each direction set with preserved and energy-ranked bit assignment. Qwen3-4B-Bas
 | Top-r, preserved bits | 76.95 | 6.26 (-0.09%) | 2.09 (+1.42%) |
 | Top-r, ranked bits | 76.99 | 6.25 (-0.21%) | 2.09 (+1.29%) |
 
+## External baselines (exploratory)
+Lookup in fresh catalogs. Qwen3-4B-Base; 16K context; 384 bits; 64 units per domain. [data](supplementary/baselines/)
+| Method | Original | Both changed |
+|---|---:|---:|
+| Dense | 90.48 | 71.78 |
+| MRA | 87.26 | 73.34 |
+| MRA + A0 | 88.67 | 74.95 |
+| Diagonal G | 87.50 | 74.27 |
+| Top-r | 88.77 | 75.73 |
+| KIVI 2-bit | 68.31 | 52.78 |
+| KIVI 3-bit (adapted) | 86.96 | 69.82 |
+| KIVI 4-bit | 90.04 | 71.34 |
+| KQ-SVD | 9.96 | 2.20 |
+| KQ-SVD quantised (adapted) | 86.23 | 64.70 |
+| GRACE 24ch | 7.52 | 2.73 |
+| GRACE 51ch | 65.19 | 48.73 |
+| GRACE quantised (adapted) | 86.82 | 70.41 |
+| ThinK 24ch | 7.37 | 2.49 |
+| ThinK quantised (adapted) | 86.23 | 70.26 |
+| Channel 4-bit | 89.31 | 70.95 |
+
 ## Numerical checks (validation)
 Real-model checks. [data](supplementary/correctness/)
 | Check | Passed |
@@ -46,7 +67,6 @@ Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibratio
 
 ## Not finished yet
 - Ablation confirmation: pending: 4 of 5 draws complete; results are withheld until all planned draws finish
-- External baselines: pending
 - RULER subset: pending
 - LongBench subset: pending
 - Language quality: pending
