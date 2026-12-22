@@ -1,0 +1,18 @@
+Tue Dec 22 02:13:17 UTC 2026
+2.14.1+cu132
+.............                                                            [100%]
+13 passed in 3.70s
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.23it/s]Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00,  9.16it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:20<00:00,  9.16it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:28<00:07,  7.17s/it]Fetching 6 files: 100%|██████████| 6/6 [00:29<00:00,  5.62s/it]Fetching 6 files: 100%|██████████| 6/6 [00:29<00:00,  4.91s/it]
+/root/static_direction_kv/inputs/qwen3
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:01<00:03,  1.14s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:02<00:00,  1.03it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.46it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.29it/s]
+/root/static_direction_kv/inputs/wiki
+inputs/cpython-v3.13.0.tar.gz
+=== allocation check
+torch 2.14.1+cu132 cuda 13.2 NVIDIA A100-PCIE-40GB
+DIFF layer 10 head 4 (slot, archived, now) [(14, 5, 6), (49, 5, 4)] relative cutoff gap 5.00e-04
+DIFF layer 19 head 0 (slot, archived, now) [(19, 6, 5), (44, 4, 5)] relative cutoff gap 1.13e-03
+DIFF layer 25 head 4 (slot, archived, now) [(17, 5, 6), (46, 5, 4)] relative cutoff gap 8.38e-04
+DIFF layer 31 head 3 (slot, archived, now) [(24, 6, 5), (79, 3, 4)] relative cutoff gap 1.38e-03
+ALLOCATION DIFFERS in 4 of 288 heads
+JOB EXIT 1 Tue Dec 22 02:16:26 UTC 2026

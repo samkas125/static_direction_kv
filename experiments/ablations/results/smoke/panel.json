@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "fixed",
+    "hash": "80185ce217c85ba32ba5f21c68590358797ee29b4301602e75570178eb1e5c05",
+    "unit": "360000"
+  },
+  {
+    "domain": "jitter",
+    "hash": "c6bb4c04165608c33ac3cc4cd6c93e73fd91721cbcc9fea9c5f625f89976371c",
+    "unit": "360000"
+  },
+  {
+    "domain": "wording",
+    "hash": "989708c888aa20ac57735a6362a51086d9ed6cee3b4ab095d5f40d7bf92defea",
+    "unit": "360000"
+  },
+  {
+    "domain": "both",
+    "hash": "901e0c10197c6f6b12083f8da5801da759df1dcea642f1882b0bc1745eac7875",
+    "unit": "360000"
+  }
+]
