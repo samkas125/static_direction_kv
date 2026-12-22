@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
-experiments = ["transformers>=4.51", "nltk", "wonderwords", "pyyaml", "scipy", "html2text", "beautifulsoup4", "tqdm"]
+experiments = ["transformers>=4.51", "nltk", "wonderwords", "pyyaml", "scipy", "html2text", "beautifulsoup4", "tenacity", "tqdm"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
