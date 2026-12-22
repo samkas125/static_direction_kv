@@ -65,6 +65,16 @@ Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 ca
 | Diagonal G | 60.40 | 5.34 (+1.32%) | 2.52 (+1.14%) | 98.0 | 99.6 | 88.0 | 60.0 |
 | Top-r | 62.77 | 5.34 (+1.41%) | 2.52 (+1.17%) | 98.0 | 99.2 | 89.2 | 58.0 |
 
+## Independent basis fits (exploratory)
+Three fit datasets, one calibration. Qwen3-4B-Base; 16K context; 384 bits; 3 basis fits × 32 units per domain. [data](supplementary/basis_fits/)
+| Method | Both changed |
+|---|---:|
+| Dense | 75.00 |
+| MRA | 76.40 |
+| MRA + A0 | 76.66 |
+| Diagonal G | 76.82 |
+| Top-r | 76.86 |
+
 ## Numerical checks (validation)
 Real-model checks. [data](supplementary/correctness/)
 | Check | Passed |
@@ -93,4 +103,3 @@ Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibratio
 - Language quality: pending
 - Context and bit budget sweep: pending
 - Rotary frame ablation: pending
-- Independent basis fits: pending

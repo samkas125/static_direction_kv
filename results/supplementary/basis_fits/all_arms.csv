@@ -1,0 +1,16 @@
+experiment,model,context,bits,condition,domain,method,metric,value,n_units,n_items
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,dense,accuracy_pct,75.0,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,dense,nll,1.3873359728022479,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,dense,kl,0.0,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,parent,accuracy_pct,76.39973958333333,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,parent,nll,1.374505318837085,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,parent,kl,0.12175669281509727,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,a0,accuracy_pct,76.66015625,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,a0,nll,1.3395252220895297,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,a0,kl,0.11600900627983417,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,diag,accuracy_pct,76.82291666666667,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,diag,nll,1.348439005635252,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,diag,kl,0.11569191033155828,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,top,accuracy_pct,76.85546875,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,top,nll,1.3485894801512284,32,1024
+basis_fits,Qwen3-4B-Base,16384,384,fit1+fit2+fit3,both,top,kl,0.10746366589626177,32,1024
