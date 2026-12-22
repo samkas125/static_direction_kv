@@ -1,6 +1,5 @@
 """Direction selection on a second model family. See README.md."""
 
-import gc
 import json
 import sys
 from pathlib import Path
@@ -10,6 +9,7 @@ from tokenizers import Tokenizer
 
 from static_direction_kv import engine
 from static_direction_kv.corpora import wiki_text
+from static_direction_kv.hf_check import forward_check
 from static_direction_kv.runs import atomic, source_hashes
 from static_direction_kv.second_model import (
     BITS,
@@ -23,7 +23,6 @@ from static_direction_kv.second_model import (
     colours,
     documents,
     second_model_methods,
-    validate,
     window,
 )
 
@@ -33,22 +32,6 @@ SEED = 450000
 CATALOGS = 64
 
 
-def reference_hidden(path, prompts, device, dtype=t.bfloat16):
-    """Hugging Face post-norm hidden states, on CPU. The model is freed before returning."""
-    from transformers import AutoModelForCausalLM
-
-    hf = AutoModelForCausalLM.from_pretrained(path, torch_dtype=dtype, attn_implementation="sdpa")
-    hf = hf.to(device).eval()
-    out = [
-        hf.model(p[None].to(device), use_cache=False).last_hidden_state[0].cpu() for p in prompts
-    ]
-    del hf
-    gc.collect()
-    if t.cuda.is_available():
-        t.cuda.empty_cache()
-    return out
-
-
 def check_prompts(path):
     """Two 2048-token WikiText windows and one 16K catalog with its first question."""
     tok = Tokenizer.from_file(str(path / "tokenizer.json"))
@@ -56,7 +39,7 @@ def check_prompts(path):
     val = Plain(tok).ids(wiki_text("validation"))
     prompts = [t.tensor(window(bos, val[8192 + i * 2047 :], 2048)) for i in range(2)]
     p, x = catalog(tok, bos, engine.SMOKE_SEED, "both")[:2]
-    return prompts + [t.cat((p, x[0]))]
+    return dict(zip(("wiki0", "wiki1", "catalog16k"), [*prompts, t.cat((p, x[0]))]))
 
 
 @t.inference_mode()
@@ -67,15 +50,14 @@ def check(o, record, config):
     if not o.check and old.get("passed") and all(old.get(k) == v for k, v in key.items()):
         return engine.script_setup(o)
     prompts = check_prompts(o.model)
-    refs = reference_hidden(o.model, prompts, o.device)
-    model = engine.script_setup(o)
-    result = validate(model, prompts, refs)
+    passed, rows = forward_check(o.model, prompts, o.device)
+    result = dict(passed=passed, prompts=rows)
     record.parent.mkdir(parents=True, exist_ok=True)
     atomic(record, json.dumps(dict(**key, **result), indent=2))
     print(json.dumps(result), flush=True)
     if not result["passed"]:
         sys.exit("Numerical validation against Hugging Face failed. Not running.")
-    return model
+    return engine.script_setup(o)
 
 
 def evaluation_units(model, limit):

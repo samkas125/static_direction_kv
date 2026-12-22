@@ -14,3 +14,4 @@ scored tokens, methods dense, parent, a0, diag, top, 16K, 384 bits.
 No archived slot plan exists for this model: width 80 and 384 bits in every layer.
 Retrieval compresses positions 8..15871; language prefixes (15360 tokens) positions 8..14847.
 A full run first runs the check if no passing one is recorded. `--limit N` is the smoke test.
+The check compares FP32 logits with FP32 Hugging Face (see `hf_check.py` for the criteria).

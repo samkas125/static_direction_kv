@@ -15,7 +15,6 @@ Assumptions, fixed before any result (no archived protocol exists for these mode
 import random
 import tarfile
 from collections import Counter
-from types import SimpleNamespace
 
 import torch as t
 
@@ -214,42 +213,3 @@ def second_model_methods(model, draw=0, cache=None, inputs=None):
     )["mra"]
     plan = [PLAN] * model.layers
     return engine.maps_from_basis(model, basis, SELECTED, BITS, plan)[0]
-
-
-def compare(model, hidden, ref_hidden, chunk=512):
-    """Per-position top-1 agreement and KL(reference || ours), both through the model's head."""
-    agree, kl = [], []
-    for a, b in zip(hidden.split(chunk), ref_hidden.split(chunk)):
-        ours, ref = (
-            t.nn.functional.linear(z.to(model.device, model.dtype), model.head).float()
-            for z in (a, b)
-        )
-        lp, lr = ours.log_softmax(-1), ref.log_softmax(-1)
-        agree.append(ours.argmax(-1) == ref.argmax(-1))
-        kl.append((lr.exp() * (lr - lp)).sum(-1))
-    return SimpleNamespace(agreement=float(t.cat(agree).float().mean()), kl=float(t.cat(kl).mean()))
-
-
-def validate(model, prompts, references, tail=96):
-    """Compare prefill and cached-decode paths with reference post-norm hidden states."""
-    rows = []
-    for ids, ref in zip(prompts, references, strict=True):
-        ids = ids.to(model.device)
-        x = model.prefill(ids[None])[1][0]
-        full = compare(model, model.norm(x, "norm.weight"), ref)
-        prefix = model.prefill(ids[None, :-tail])[0]
-        logits = model.decode(ids[None, -tail:], prefix, None)[0]
-        target = t.nn.functional.linear(ref[-tail:].to(model.device, model.dtype), model.head)
-        lp, lr = logits.log_softmax(-1), target.float().log_softmax(-1)
-        cached = dict(
-            agreement=float((logits.argmax(-1) == target.argmax(-1)).float().mean()),
-            kl=float((lr.exp() * (lr - lp)).sum(-1).mean()),
-        )
-        rows.append(dict(length=len(ids), prefill=vars(full), decode=cached))
-        del prefix
-    passed = all(
-        r[path]["agreement"] >= 0.99 and r[path]["kl"] < 1e-3
-        for r in rows
-        for path in ("prefill", "decode")
-    )
-    return dict(passed=passed, prompts=rows)

@@ -10,7 +10,7 @@ import pytest
 import torch as t
 from tokenizers import Regex, Tokenizer, decoders, models, normalizers, pre_tokenizers, processors
 
-from static_direction_kv import codec, engine, second_model
+from static_direction_kv import codec, engine, hf_check, second_model
 from static_direction_kv.corpora import COLORS
 from static_direction_kv.qwen import Qwen, check_config, rope
 from static_direction_kv.schedules import intervals
@@ -104,9 +104,14 @@ def test_matches_transformers(tmp_path, kind, scaling):
         t.testing.assert_close(first[0], want[:150], atol=1e-4, rtol=1e-4)
         rest = model.decode(row[None, 150:], prefix, None)[0]
         t.testing.assert_close(rest, want[150:], atol=1e-4, rtol=1e-4)
-    hidden = [hf.model(row[None]).last_hidden_state[0] for row in ids]
-    result = second_model.validate(model, list(ids), hidden, tail=32)
-    assert result["passed"] and len(result["prompts"]) == 2
+    prompts = {"a": ids[0], "b": ids[1]}
+    passed, rows = hf_check.forward_check(tmp_path, prompts, "cpu")
+    assert all(r["exact"]["top1"] == 1 and r["exact"]["mean_kl"] < 1e-6 for r in rows.values())
+    rows["b"]["exact"]["top1"] = 0.98
+    assert not hf_check.judge(rows)
+    rows["b"]["exact"] = None
+    rows["b"]["ours_bf16"]["mean_kl"] = 1.6 * rows["b"]["hf_bf16"]["mean_kl"] + 1e-5
+    assert not hf_check.judge(rows)
 
 
 def test_rope_config(tmp_path):

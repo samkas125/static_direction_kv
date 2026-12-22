@@ -8,13 +8,13 @@ from functools import cached_property
 from pathlib import Path
 
 import torch as t
-from torch.nn import functional as F
 
-from static_direction_kv import engine
+from static_direction_kv import engine, hf_check
 from static_direction_kv.checks import check_packed
 from static_direction_kv.codec import Codec, frames, rotate
 from static_direction_kv.corpora import wiki_text
 from static_direction_kv.generate import generate
+from static_direction_kv.hf_check import forward_check
 
 CTX = 16384
 SEED = 490000
@@ -22,7 +22,6 @@ WINDOW, WINDOW_START, TAIL = 2048, 32768, 256
 BOUNDARIES = (64, 512, 4096, 8192)
 NEW_TOKENS = 64
 OLD_KEY_BYTES = 219303936
-MIN_AGREE, MAX_KL = 0.99, 1e-3
 FULL_RANK_TOL, FRAME_TOL, TIE_MARGIN = 1e-3, 5e-4, 0.25
 
 
@@ -48,19 +47,6 @@ def sequence_result(ours, ref, margins):
 def top2_margin(logits):
     a, b = logits.float().topk(2).values.tolist()
     return a - b
-
-
-def compare_logits(chunks):
-    """chunks yields (reference, ours) logits [positions, vocab]."""
-    worst, kl, agree, count = 0.0, 0.0, 0, 0
-    for ref, ours in chunks:
-        ref, ours = ref.float(), ours.float()
-        worst = max(worst, float((ref - ours).abs().max()))
-        lp, lq = ref.log_softmax(-1), ours.log_softmax(-1)
-        kl += float((lp.exp() * (lp - lq)).sum())
-        agree += int((ref.argmax(-1) == ours.argmax(-1)).sum())
-        count += len(ref)
-    return dict(positions=count, max_abs_diff=worst, mean_kl=kl / count, top1=agree / count)
 
 
 def load_hf(model):
@@ -111,34 +97,13 @@ class Checks:
     def queries(self, layer, count):
         return self.prefill[1][layer][:, :, -count:].flatten(1, 2).float()
 
-    def logit_chunks(self, hf, ids, keep):
-        """HF against ours on the last `keep` positions: dense prefill, then decode the tail."""
-        ref = hf(ids[None], use_cache=False, logits_to_keep=keep).logits[0]
-        head = len(ids) - TAIL
-        prefix, x = self.model.prefill(ids[None, :head])
-        skip = len(ids) - keep
-        for i in range(skip, head, TAIL):
-            h = self.model.norm(x[0, i : min(i + TAIL, head)], "norm.weight")
-            z = F.linear(h.to(self.model.dtype), self.model.head)
-            yield ref[i - skip : i - skip + len(z)], z
-        z, _ = self.model.decode(ids[None, head:], prefix, None)
-        yield ref[-TAIL:], z
-
     def dense_logits(self):
-        hf = load_hf(self.model)
-        cases = {
-            "wiki0": (self.wiki[:WINDOW], WINDOW),
-            "wiki1": (self.wiki[WINDOW:], WINDOW),
-            "catalog16k": (self.catalog, TAIL),
+        prompts = {
+            "wiki0": self.wiki[:WINDOW].cpu(),
+            "wiki1": self.wiki[WINDOW:].cpu(),
+            "catalog16k": self.catalog.cpu(),
         }
-        out = {
-            name: compare_logits(self.logit_chunks(hf, ids, keep))
-            for name, (ids, keep) in cases.items()
-        }
-        del hf
-        free(self.model)
-        passed = all(r["top1"] >= MIN_AGREE and r["mean_kl"] < MAX_KL for r in out.values())
-        return passed, out
+        return forward_check(self.model.path, prompts, self.model.device)
 
     def full_rank(self):
         m = self.model
@@ -273,8 +238,9 @@ def main(argv=None):
         ctx=CTX,
         catalog_seed=SEED,
         window_start=WINDOW_START,
-        min_top1=MIN_AGREE,
-        max_mean_kl=MAX_KL,
+        min_top1=hf_check.MIN_AGREE,
+        max_mean_kl=hf_check.MAX_KL,
+        rounding_factor=hf_check.ROUNDING,
         full_rank_tol=FULL_RANK_TOL,
         frame_tol=FRAME_TOL,
         tie_margin=TIE_MARGIN,
