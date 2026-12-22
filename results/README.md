@@ -65,6 +65,17 @@ Official scorers, score 0-100. Qwen3-4B-Base; 16K context; 384 bits; 200 units p
 | Top-r | 42.8 | 51.2 |
 | GRACE quantised (adapted) | 43.8 | 51.9 |
 
+## Language quality (exploratory)
+Held-out WikiText-103 and code; PPL (change vs dense). Qwen3-4B-Base; 16K context; 384 bits; 32 units per domain. [data](supplementary/language/)
+| Method | prose PPL | code PPL | prose agree % | code agree % |
+|---|---:|---:|---:|---:|
+| Dense | 7.45 | 2.13 | 100.00 | 100.00 |
+| MRA | 7.51 (+0.71%) | 2.14 (+0.59%) | 95.30 | 97.31 |
+| MRA + A0 | 7.51 (+0.72%) | 2.14 (+0.63%) | 95.28 | 97.38 |
+| Diagonal G | 7.51 (+0.72%) | 2.14 (+0.60%) | 95.28 | 97.39 |
+| Top-r | 7.51 (+0.74%) | 2.14 (+0.60%) | 95.17 | 97.40 |
+| GRACE quantised (adapted) | 7.49 (+0.52%) | 2.14 (+0.31%) | 95.81 | 97.90 |
+
 ## Second model family (exploratory)
 Lookup, language and four RULER tasks. Llama-3.1-8B; 16K context; 384 bits; 2 calibration draws × units per domain: 64 (both), 8 (prose, code), 50 (niah_multikey_1, vt, cwe, qa_1). [data](supplementary/second_model/)
 | Method | Both changed | prose PPL | code PPL | niah_multikey_1 | vt | cwe | qa_1 |
@@ -106,4 +117,3 @@ Real-model checks. [data](supplementary/correctness/)
 
 ## Not finished yet
 - RULER subset: pending
-- Language quality: pending
