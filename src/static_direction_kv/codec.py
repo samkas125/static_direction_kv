@@ -7,12 +7,20 @@ from functools import lru_cache
 import torch as t
 
 
+def inv_freq(base, half, device=None, dtype=t.float32):
+    """Rotary inverse frequencies. `base`: float theta, or the [half] frequencies themselves."""
+    if t.is_tensor(base):
+        assert base.shape == (half,)
+        return base.to(device=device, dtype=dtype)
+    return base ** (-t.arange(half, device=device, dtype=dtype) / half)
+
+
 def schedule(mode, d=128, base=1e6, horizon=4096):
     if mode.startswith("uniform"):
         return t.full((d // 2,), int(mode[7:]), dtype=t.long)
     if mode == "global":
         return t.full((d // 2,), horizon, dtype=t.long)
-    freq = base ** (-t.arange(d // 2).float() / (d // 2))
+    freq = inv_freq(base, d // 2, "cpu")
     raw = 64 * 2 ** (1 / freq / 64).log2().floor().clamp_min(0)
     w = t.where(64 * freq > 2 * math.pi, horizon, raw.clamp_max(horizon)).long()
     if mode == "shuffled":
@@ -28,7 +36,7 @@ def frames(p, w):
 
 def rotate(x, offsets, base=1e6):
     h = x.size(-1) // 2
-    a = offsets.to(x.dtype) * base ** (-t.arange(h, device=x.device, dtype=x.dtype) / h)
+    a = offsets.to(x.dtype) * inv_freq(base, h, x.device, x.dtype)
     u, v = x.chunk(2, -1)
     c, s = a.cos(), a.sin()
     return t.cat([u * c - v * s, u * s + v * c], -1)
@@ -81,7 +89,7 @@ class Codec:
     dec: t.Tensor
     scale: t.Tensor
     alloc: t.Tensor
-    base: float = 1e6
+    base: float | t.Tensor = 1e6  # theta, or [d/2] inverse frequencies
 
     @classmethod
     def build(cls, w, stats, rank, budget, base=1e6):
@@ -166,13 +174,18 @@ class Codec:
         if (self.w % page).any():
             raise ValueError("Intervals must align with the smallest page")
         matrix = t.cat([self.dec, self.mu], 1)
+        freqs = inv_freq(self.base, d // 2, q.device, q.dtype) if t.is_tensor(self.base) else None
         result = 0
         for width in self.w.unique().tolist():
             pairs = (self.w == width).nonzero().flatten()
             idx = t.cat([pairs, pairs + d // 2])
             a0 = p0 // width * width
             shifts = -t.arange(a0, end, width, device=q.device, dtype=q.dtype)
-            angles = shifts[:, None, None] * (self.base ** (-pairs.to(q.dtype) / (d // 2)))
+            if freqs is None:
+                f = self.base ** (-pairs.to(q.dtype) / (d // 2))
+            else:
+                f = freqs[pairs]
+            angles = shifts[:, None, None] * f
             c, s = angles.cos(), angles.sin()
             u = q[:, None, :, pairs]
             v = q[:, None, :, pairs + d // 2]

@@ -1,6 +1,11 @@
-"""Frozen Qwen2/Qwen3 forward pass for shared-prefix compression experiments."""
+"""Frozen Qwen2/Qwen3/Llama/Mistral forward pass for shared-prefix compression experiments.
+
+Llama and Mistral share the Qwen2 layer structure without any bias. `theta` is the float rotary
+base, except under llama3 rope scaling, where it is the [width/2] tensor of inverse frequencies.
+"""
 
 import json
+import math
 from pathlib import Path
 
 import torch as t
@@ -11,17 +16,58 @@ from torch.nn import functional as F
 from static_direction_kv.codec import rotate
 
 
+def rope(conf, width):
+    """Float theta, or llama3-scaled inverse frequencies computed as transformers does."""
+    params = conf.get("rope_scaling") or conf.get("rope_parameters") or {}
+    kind = params.get("rope_type", params.get("type", "default"))
+    theta = conf.get("rope_theta", params.get("rope_theta"))
+    if theta is None or params.get("partial_rotary_factor", 1.0) != 1.0:
+        raise ValueError("Unsupported or missing rope parameters")
+    if kind == "default":
+        return theta
+    if kind != "llama3" or conf["model_type"] != "llama":
+        raise ValueError(f"Unsupported rope type {kind} for {conf['model_type']}")
+    factor, low, high, old = (
+        params[k]
+        for k in (
+            "factor",
+            "low_freq_factor",
+            "high_freq_factor",
+            "original_max_position_embeddings",
+        )
+    )
+    inv = 1.0 / (theta ** (t.arange(0, width, 2, dtype=t.int64).float() / width))
+    wavelen = 2 * math.pi / inv
+    low_wavelen, high_wavelen = old / low, old / high
+    scaled = t.where(wavelen > low_wavelen, inv / factor, inv)
+    smooth = (old / wavelen - low) / (high - low)
+    smoothed = (1 - smooth) * scaled / factor + smooth * scaled
+    medium = ~(wavelen < high_wavelen) * ~(wavelen > low_wavelen)
+    return t.where(medium, smoothed, scaled)
+
+
+def check_config(c):
+    kind = c["model_type"]
+    if kind not in ("qwen2", "qwen3", "llama", "mistral"):
+        raise ValueError(f"Unsupported model_type {kind}")
+    if c.get("use_sliding_window") or (kind == "mistral" and c.get("sliding_window")):
+        raise ValueError("Sliding-window attention is not supported")
+    if c.get("hidden_act", "silu") != "silu":
+        raise ValueError("Only the SiLU MLP is supported")
+    if kind in ("llama", "mistral") and (c.get("attention_bias") or c.get("mlp_bias")):
+        raise ValueError("Biased Llama/Mistral layers are not supported")
+
+
 class Qwen:
     def __init__(self, path, precision, device="cuda"):
         self.path = Path(path)
         self.conf = c = json.loads((self.path / "config.json").read_text())
-        assert c["model_type"] in ("qwen2", "qwen3")
-        assert not c.get("use_sliding_window") and c.get("rope_scaling") is None
+        check_config(c)
         self.layers = c["num_hidden_layers"]
         self.heads = c["num_attention_heads"]
         self.groups = c["num_key_value_heads"]
-        self.width = c.get("head_dim", c["hidden_size"] // self.heads)
-        self.theta = c["rope_theta"]
+        self.width = c.get("head_dim") or c["hidden_size"] // self.heads
+        self.theta = rope(c, self.width)
         self.eps = c["rms_norm_eps"]
         self.dtype = t.float32 if precision == "fp32" else t.bfloat16
         self.device = t.device(device)
@@ -42,7 +88,9 @@ class Qwen:
                     )
         self.embed = self.w["embed_tokens.weight"]
         self.head = self.w.get("lm_head.weight", self.embed)
-        assert "lm_head.weight" in self.w or c["tie_word_embeddings"]
+        assert "lm_head.weight" in self.w or c.get("tie_word_embeddings")
+        if c["model_type"] in ("llama", "mistral"):
+            assert not any(k.endswith(".bias") for k in self.w)
 
     def norm(self, x, weight):
         return x * t.rsqrt(x.square().mean(-1, keepdim=True) + self.eps) * self.w[weight]
