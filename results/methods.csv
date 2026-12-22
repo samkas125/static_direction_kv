@@ -4,6 +4,15 @@ parent,Leading fitted directions,384,control,static_direction_kv (multirate rota
 a0,Constrained direction exchange,384,ours,selection.py
 diag,Exchange using only diagonal of G,384,control,variants.py
 top,Most energetic directions,384,control,variants.py
+a0__trajectory,"Constrained direction exchange (MRA + A0, trajectory bits)",384,ours,selection.py
+parent__preserved,"Leading fitted directions (MRA, preserved bits)",384,control,static_direction_kv (multirate rotary codec)
+parent__ranked,"Leading fitted directions (MRA, ranked bits)",384,control,static_direction_kv (multirate rotary codec)
+a0__preserved,"Constrained direction exchange (MRA + A0, preserved bits)",384,ours,selection.py
+a0__ranked,"Constrained direction exchange (MRA + A0, ranked bits)",384,ours,selection.py
+diag__preserved,"Exchange using only diagonal of G (Diagonal G, preserved bits)",384,control,variants.py
+diag__ranked,"Exchange using only diagonal of G (Diagonal G, ranked bits)",384,control,variants.py
+top__preserved,"Most energetic directions (Top-r, preserved bits)",384,control,variants.py
+top__ranked,"Most energetic directions (Top-r, ranked bits)",384,control,variants.py
 refit,Basis refitted on calibration,384,control,variants.py
 static3,3 bits per coordinate,384,control,variants.py
 channel4,"64-key min-max, 4 bits",,control,evaluation.py
