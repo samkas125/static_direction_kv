@@ -1,0 +1,52 @@
+{
+  "global_a0": {
+    "bits": 384.0,
+    "macs_nominal": 80.6535552193646,
+    "macs_padded": 80.6535552193646
+  },
+  "global_parent": {
+    "bits": 384.0,
+    "macs_nominal": 80.6535552193646,
+    "macs_padded": 80.6535552193646
+  },
+  "mra_a0": {
+    "bits": 384.0,
+    "macs_nominal": 118.45763993948563,
+    "macs_padded": 118.49798285426122
+  },
+  "mra_parent": {
+    "bits": 384.0,
+    "macs_nominal": 118.45763993948563,
+    "macs_padded": 118.49798285426122
+  },
+  "shuffled_a0": {
+    "bits": 384.0,
+    "macs_nominal": 118.45763993948563,
+    "macs_padded": 118.49798285426122
+  },
+  "shuffled_parent": {
+    "bits": 384.0,
+    "macs_nominal": 118.45763993948563,
+    "macs_padded": 118.49798285426122
+  },
+  "uniform2048_a0": {
+    "bits": 384.0,
+    "macs_nominal": 85.22844175491679,
+    "macs_padded": 87.85073121533031
+  },
+  "uniform2048_parent": {
+    "bits": 384.0,
+    "macs_nominal": 85.22844175491679,
+    "macs_padded": 87.85073121533031
+  },
+  "uniform512_a0": {
+    "bits": 384.0,
+    "macs_nominal": 100.26021180030257,
+    "macs_padded": 100.30055471507816
+  },
+  "uniform512_parent": {
+    "bits": 384.0,
+    "macs_nominal": 100.26021180030257,
+    "macs_padded": 100.30055471507816
+  }
+}

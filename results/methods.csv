@@ -27,3 +27,13 @@ grace_51,Channel pruning,816.01,external,arXiv 2604.16983
 grace_q,"GRACE selection, our quantiser",384.01,external,arXiv 2604.16983
 think_24,Query-driven pruning,384.01,external,arXiv 2407.21018
 think_q,"ThinK selection, our quantiser",384.01,external,arXiv 2407.21018
+global_parent,"Leading fitted directions (MRA, global frame)",384,control,static_direction_kv (multirate rotary codec)
+global_a0,"Constrained direction exchange (MRA + A0, global frame)",384,ours,selection.py
+uniform512_parent,"Leading fitted directions (MRA, uniform-512 frame)",384,control,static_direction_kv (multirate rotary codec)
+uniform512_a0,"Constrained direction exchange (MRA + A0, uniform-512 frame)",384,ours,selection.py
+uniform2048_parent,"Leading fitted directions (MRA, uniform-2048 frame)",384,control,static_direction_kv (multirate rotary codec)
+uniform2048_a0,"Constrained direction exchange (MRA + A0, uniform-2048 frame)",384,ours,selection.py
+mra_parent,"Leading fitted directions (MRA, multirate frame)",384,control,static_direction_kv (multirate rotary codec)
+mra_a0,"Constrained direction exchange (MRA + A0, multirate frame)",384,ours,selection.py
+shuffled_parent,"Leading fitted directions (MRA, shuffled multirate frame)",384,control,static_direction_kv (multirate rotary codec)
+shuffled_a0,"Constrained direction exchange (MRA + A0, shuffled multirate frame)",384,ours,selection.py

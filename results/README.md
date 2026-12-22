@@ -76,15 +76,23 @@ Columns are context/bits. Qwen3-4B-Base; 8K/16K/32K context; 256/384/512 bits; 3
 | KIVI 2-bit | 50.20 | – | 21.48 | 77.54 |
 | KIVI 3-bit (adapted) | – | 68.85 | – | – |
 
-## Independent basis fits (exploratory)
-Three fit datasets, one calibration. Qwen3-4B-Base; 16K context; 384 bits; 3 basis fits × 32 units per domain. [data](supplementary/basis_fits/)
+## Rotary frame ablation (exploratory)
+One basis fit. Qwen3-4B-Base; 16K context; 384 bits; 64 units per domain. [data](supplementary/frames/)
 | Method | Both changed |
 |---|---:|
-| Dense | 75.00 |
-| MRA | 76.40 |
-| MRA + A0 | 76.66 |
-| Diagonal G | 76.82 |
-| Top-r | 76.86 |
+| Dense | 73.39 |
+| MRA, global frame | 68.60 |
+| MRA + A0, global frame | 69.38 |
+| MRA, uniform-512 frame | 68.36 |
+| MRA + A0, uniform-512 frame | 70.02 |
+| MRA, uniform-2048 frame | 68.02 |
+| MRA + A0, uniform-2048 frame | 66.02 |
+| MRA, multirate frame | 74.41 |
+| MRA + A0, multirate frame | 76.37 |
+| MRA, shuffled multirate frame | 66.31 |
+| MRA + A0, shuffled multirate frame | 68.75 |
+
+## Independent basis fits (exploratory): [table](supplementary/basis_fits/table.md)
 
 ## Numerical checks (validation)
 Real-model checks. [data](supplementary/correctness/)
@@ -98,18 +106,9 @@ Real-model checks. [data](supplementary/correctness/)
 | bit_storage | yes |
 | decoding | yes |
 
-## Ablation pilot (exploratory)
-Exact lookup, prose and code. Qwen3-4B-Base; 16K context; 384 bits; 3 calibration draws × units per domain: 16 (fixed, jitter, wording, both), 4 (prose, code). [data](supplementary/ablations_pilot/)
-| Method | Original | New positions | New wording | Both changed | prose PPL | code PPL |
-|---|---:|---:|---:|---:|---:|---:|
-| Dense | 87.70 | 92.58 | 75.00 | 75.78 | 6.26 | 2.06 |
-| MRA | 83.20 | 90.62 | 71.29 | 76.37 | 6.25 (-0.22%) | 2.09 (+1.24%) |
-| MRA + A0 | 84.77 | 90.56 | 74.22 | 78.06 | 6.25 (-0.22%) | 2.09 (+1.38%) |
-| Diagonal G | 84.57 | 90.17 | 72.79 | 76.56 | 6.25 (-0.27%) | 2.09 (+1.43%) |
-| Top-r | 84.38 | 90.49 | 74.22 | 79.82 | 6.23 (-0.50%) | 2.09 (+1.21%) |
+## Ablation pilot (exploratory): [table](supplementary/ablations_pilot/table.md)
 
 ## Not finished yet
 - RULER subset: pending
 - LongBench subset: pending
 - Language quality: pending
-- Rotary frame ablation: pending
